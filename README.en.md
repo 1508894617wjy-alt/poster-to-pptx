@@ -6,6 +6,18 @@
 
 Change a number, move a product, or replace a photo when the only source you have is an image. Drop in a PNG, JPEG or WebP and export a PPTX you can keep editing in WPS Presentation or Microsoft PowerPoint. Free to use, with no account or API key. The interface is in Chinese. The labels below match the buttons on screen.
 
+## Which parts can you move?
+
+[**Explore the interactive demo**](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.html#en) · [Download the editable PPTX](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.pptx) · [Read the test results](AUTO-LAYERS.en.md)
+
+We gave the experimental agent a single water treatment poster without drawing any boxes. It exported **36 text boxes, 9 independent image layers and 1 native table**. Open the demo, select **Toggle layers** to hide a photo, then choose **Remove images** to inspect the background.
+
+[![Open the layer viewer. This is the automatic result rendered in WPS.](auto-final.png)](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.html#en)
+
+In the downloaded slide, change the June total from 360 to 384 and manually update the daily average to 16. Parts of the upper right diagram were grouped or split incorrectly, and removal leaves visible marks. The 3D column chart remains a picture.
+
+> **Availability**　The demo displays a precomputed result. Use the web app or the downloads above to convert your own poster. The current public tools require a selection for precise cutouts. Automatic object selection is still in testing.
+
 ## Move a product without moving the background
 
 1. Drop a poster onto the page or paste a screenshot. Click **智能抠图** (Cut out subject). Drag a box around one object and leave a little space on all sides. If the selection overlaps an existing layer, click that layer’s label to turn it off first.
@@ -64,7 +76,7 @@ The converter writes a PPTX and a JSON inventory that includes recognized text. 
 - Aligned rows, numbers and separators help recover native tables. A complete grid of at least three rows and three columns works best. Merged cells, empty columns, complex headers, charts and formulas need review. Font, fill and border styles can differ.
 - The site fetches static resources. Selected images, OCR, repairs and slide generation stay on the device. Removing an object is unsafe for redaction because a PPTX may still contain its media. See [third-party components](NOTICE.txt).
 
-### Evidence from the current release
+### Evidence from the box-guided version
 
 We evaluated foreground coverage, false inclusion, residual marks, damage outside the object and the error after placing it back. U²-NetP passed 19 of 20 development scenes and 8 of 16 held-out scenes. IS-Net passed 19 and 9 respectively. Each object appears against two backgrounds. These are selected regions with known masks and clean backgrounds. They do not measure automatic detection across an entire poster.
 

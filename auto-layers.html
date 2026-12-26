@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冰果 PPT · Automatic layers</title>
+<style>
+*{box-sizing:border-box}body{max-width:1420px;margin:0 auto;padding:30px 4vw;background:#f5f8fb;color:#0e2943;font:16px/1.6 system-ui,sans-serif}header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header{justify-content:space-between}b{color:#006d70;letter-spacing:1.2px}h1{font-size:clamp(24px,3.3vw,40px);margin:20px 0 6px;line-height:1.22}p{margin:10px 0 20px}button,a{font:inherit;border:1px solid #cbd7de;background:white;color:inherit;text-decoration:none;cursor:pointer;padding:7px 14px;border-radius:8px}button[aria-pressed=true],a.primary{color:white;background:#006c70;border-color:#006c70}#stage{position:relative;margin-top:14px}#base{display:block;width:100%}.layer{position:absolute}label{display:flex;align-items:center;gap:8px;border:1px solid #d7e1ea;border-radius:8px;background:#fff;padding:7px;cursor:pointer}input{accent-color:#006c70;width:18px;height:18px}label img{width:80px;height:46px;object-fit:contain;background:#e9eef3}#pick{display:flex;gap:8px;flex-wrap:wrap}#pick[hidden]{display:none}footer{margin-top:1.4em}small{display:block;color:#526679;margin-top:24px}button:hover,a:hover,label:hover{border-color:#006c70}@media(max-width:720px){body{padding:14px;font-size:14px}button,a{padding:7px 9px}label img{width:44px}header{gap:4px}}
+</style>
+<header><b>冰果 PPT　/　AGENT PREVIEW</b><button id="lang"></button></header>
+<h1 id="title"></h1><p id="sub"></p><nav id="modes"></nav>
+<div id="stage"><img id="base" src="auto-final.png" alt="水处理模拟案例 / Water treatment demo"></div>
+<p id="note" aria-live="polite"></p><div id="pick" hidden></div>
+<footer><a class="primary" download href="auto-layers.pptx" id="ppt"></a><button id="reset"></button><a id="home" href="./"></a></footer><small id="more"></small>
+<script>
+const boxes=[[1448, 348, 151, 84], [884, 171, 767, 199], [398, 400, 251, 107], [398, 288, 251, 107], [398, 176, 251, 107], [55, 618, 53, 66], [49, 722, 64, 63], [714, 580, 134, 51], [953, 374, 101, 51]], $=s=>document.getElementById(s);
+let en=location.hash==="#en",mode=1;
+const tr=(a,b)=>en?b:a;
+const paths=['source.png','auto-final.png','auto-move.png','auto-removed.png','auto-background.png'];
+const layers=boxes.map(([x,y,w,h],i)=>{
+ const im=new Image(),label=document.createElement('label'),c=document.createElement('input');
+ im.className='layer';im.src='auto-layer-'+(i+1)+'.png';im.hidden=true;im.alt='';
+ Object.assign(im.style,{left:x/1672*100+'%',top:y/941*100+'%',width:w/1672*100+'%',height:h/941*100+'%'});
+ $('stage').append(im);c.type='checkbox';c.checked=true;c.onchange=()=>im.hidden=!c.checked;
+ const thumb=new Image();thumb.src=im.src;thumb.alt='';label.append(c,thumb,String(i+1));$('pick').append(label);return {im,c}
+});
+function draw(n){
+ mode=n;$('base').src=paths[n];$('pick').hidden=n!==4;
+ layers.forEach(({im,c})=>im.hidden=n!==4||!c.checked);
+ [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+ $('note').textContent=tr(['原始模拟海报。可对照右上插图、中间照片和右下表格。','WPS 实际渲染。点击「移动最大图层」，观察右上方的变化。','右上方的多项内容被识别成一整块。移动后可见底图修复痕迹。','中间第一张照片和右上示意图都有残影。柱图留在底图里。','点击缩略图开关独立图片。此处保留原图文字，最终排版请看 WPS 原位图。'],['Compare the photos, upper right diagram and bottom right table.','Actual WPS render. Move the largest layer to see what changes at the top right.','Multiple elements moved as one layer. The upper right still shows traces of the diagram.','The top photo and diagram left artifacts. The column chart stays in the background.','Toggle a thumbnail to hide a layer. This simulation keeps the source lettering. Check the WPS view for typesetting.'])[n]
+}
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN';$('lang').textContent=tr('English','简体中文');
+ $('title').textContent=tr('把这张海报拆开看看','Explore the layers of a poster');
+ $('sub').textContent=tr('单张图片输入，无需框选　·　36 个文本框　·　9 个图片图层　·　1 张原生表格','One poster, no manual boxes  ·  36 text boxes  ·  9 image layers  ·  1 native table');
+ $('ppt').textContent=tr('下载可编辑 PPTX','Download editable PPTX');
+ $('home').textContent=tr('转换自己的海报','Convert your own poster');$('reset').textContent=tr('恢复全部图层','Restore all layers');
+ $('more').textContent=tr('自动分层开发样例。图层可能是对象的一部分。在线工具目前支持手动框选主体。','Development example. Some layers are fragments. This preview displays a precomputed result. The web app uses manual boxes for precise cutouts.');
+ $('modes').replaceChildren();tr(['原图','WPS 原位','移动最大图层','移走全部图片','逐层开关'],['Source','WPS render','Move largest layer','Remove images','Toggle layers']).forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>draw(i);$('modes').append(b)});draw(mode)
+}
+$('reset').onclick=()=>{layers.forEach(({c})=>c.checked=true);draw(4)};
+$('lang').onclick=()=>{en=!en;history.replaceState(null,"",en?"#en":"#zh");render()};render();
+</script></html>
