@@ -1,0 +1,26 @@
+'use strict';
+const prefix='bingguo-pptx-core-',cacheName=prefix+'8.1',files=["app.js","chars.json","det.bin","icon.jpg","index.html","LICENSE-APACHE.txt","LICENSE-ORT.txt","NOTICE.txt","ocr.js","ort-wasm-simd-threaded.mjs","ort.bin","ort.wasm.min.js","pptx.js","rec.bin","ThirdPartyNotices.txt","layers.js","app-192.png","app-512.png","manifest.webmanifest","source.png","install.js"];
+const urls=files.map(n=>new URL(n,self.registration.scope).href);
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k);
+ await self.clients.claim()
+})()));
+self.addEventListener('message',e=>e.waitUntil((async()=>{
+ const port=e.ports[0];if(!port)return;
+ try{
+  const store=await caches.open(cacheName);
+  if(e.data==='prepare')await store.addAll(urls.map(u=>new Request(u,{cache:'reload'})));
+  port.postMessage((await Promise.all(urls.map(u=>store.match(u)))).every(Boolean))
+ }catch{port.postMessage(false)}
+})()));
+self.addEventListener('fetch',e=>{
+ const url=new URL(e.request.url);url.search='';url.hash='';
+ const path=url.href===self.registration.scope?new URL("index.html",self.registration.scope).href:url.href;
+ if(e.request.method!=='GET'||!urls.includes(path))return;
+ e.respondWith((async()=>{
+   const hit=await (await caches.open(cacheName)).match(path);
+   if(hit)return hit;
+   return fetch(e.request)
+ })())
+});

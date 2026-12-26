@@ -22,16 +22,48 @@ function geometry(z){
 }
 const measure=document.createElement('canvas').getContext('2d');
 function exportDeck(){
- const W=img.width,H=img.height,items=rows.filter(active).map(geometry);
+ const W=img.width,H=img.height,split=selectedLayers(),items=rows.filter(z=>active(z)&&!owner(z)).map(geometry);
  if(items.some(r=>r.sz*960/Math.max(W,H)<1))throw Error('文字过小，请缩短文字或重新补框。');
  if(items.some((r,i)=>items.slice(0,i).some(t=>overlap(r.box,t.box))))throw Error('已选区域有重叠，请取消其中一项。');
  let f=Object.fromEntries(Object.entries(parts).map(([n,b])=>[n,decode(b)])), out=document.createElement('canvas');out.width=W;out.height=H;
- const g=out.getContext('2d');g.drawImage(img,0,0);items.forEach(r=>g.drawImage(r.patch,...r.box));f['ppt/media/image1.png']=decode(out.toDataURL().split(',')[1]);
+ const g=out.getContext('2d');g.drawImage(img,0,0);items.forEach(r=>g.drawImage(r.patch,...r.box));split.forEach(l=>g.drawImage(l.patch,...l.box));f['ppt/media/image1.png']=decode(out.toDataURL().split(',')[1]);
  const px=960/Math.max(W,H), u=v=>Math.round(v*px*12700);
  function change(name,fn){let key='ppt/'+name+'.xml';f[key]=enc(fn(new TextDecoder().decode(f[key])))}
  change('presentation',s=>s.replace(/<p:sldSz [^>]+>/,'<p:sldSz cx="'+u(W)+'" cy="'+u(H)+'" type="custom"/>'));
  const shapes=items.map((r,i)=>'<p:sp><p:nvSpPr><p:cNvPr id="'+(i+3)+'" name="可编辑文字 '+(i+1)+'"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="'+u(r.x)+'" y="'+u(r.y)+'"/><a:ext cx="'+u(r.w)+'" cy="'+u(r.h)+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:noAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr algn="ctr"><a:buNone/></a:pPr><a:r><a:rPr lang="zh-CN" spc="'+Math.round(r.sp*px*100)+'" sz="'+Math.round(r.sz*px*100)+'" b="'+Number(r.bold)+'"><a:solidFill><a:srgbClr val="'+r.ink.slice(1).toUpperCase()+'"/></a:solidFill><a:latin typeface="'+r.font+'"/><a:ea typeface="'+r.font+'"/></a:rPr><a:t>'+xml(r.text)+'</a:t></a:r></a:p></p:txBody></p:sp>').join('');
- change('slides/slide1',s=>s.replace(/<a:ext cx="\d+" cy="\d+"\/>/,'<a:ext cx="'+u(W)+'" cy="'+u(H)+'"/>').replace('</p:spTree>',()=>shapes+'</p:spTree>'));
+ change('slides/slide1',s=>s.replace(/<a:ext cx="\d+" cy="\d+"\/>/,'<a:ext cx="'+u(W)+'" cy="'+u(H)+'"/>').replace('</p:spTree>',()=>shapes+extraXml(split,f,u,px,items.length+3)+'</p:spTree>'));
  return zip(f)
 }
 
+function extraXml(split,f,u,px,id){
+ let pics=0,rels='';
+ const fill=v=>'<a:solidFill><a:srgbClr val="'+v+'"/></a:solidFill>';
+ const objects=split.map((l,i)=>{
+  const [x,y,w,h]=l.box,off='<a:off x="'+u(x)+'" y="'+u(y)+'"/><a:ext cx="'+u(w)+'" cy="'+u(h)+'"/>',prop='<p:cNvPr id="'+(id+i)+'" name="'+kindName[l.kind]+' '+(i+1)+'"/>';
+  if(l.kind!=='table'){
+   const n=2+pics++;
+   f['ppt/media/image'+n+'.png']=decode(l.cv.toDataURL().split(',')[1]);
+   rels+='<Relationship Id="rId'+(n+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image'+n+'.png"/>';
+   return '<p:pic><p:nvPicPr>'+prop+'<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rId'+(n+1)+'"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm>'+off+'</a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>'
+  }
+  const {xs,ys,fills,grid}=l;
+  const cols=xs.slice(1).map((v,j)=>'<a:gridCol w="'+(u(v)-u(xs[j]))+'"/>').join('');
+  const body=grid.map((row,a)=>{
+   const H=ys[a+1]-ys[a];
+   return '<a:tr h="'+(u(ys[a+1])-u(ys[a]))+'">'+row.map((z,j)=>{
+    const W=xs[j+1]-xs[j],r=geometry(z),sz=Math.min(r.size,(H<32?.707:.76)*H);
+    measure.font=(r.bold?'bold ':'')+sz+'px "'+r.font+'",sans-serif';
+    const fs=Math.round(px*100*Math.min(sz,sz*(W-3)/Math.max(1,measure.measureText(r.text).width)));
+    if(fs<100)throw Error('单元格内容过长，请缩短或取消表格分层。');
+    const dx=clamp(r.x+.5*r.w-(xs[j]+W/2),-W*.08,W*.08),dy=H<32?-.42:clamp(r.y+.5*r.h-(ys[a]+H/2),-H*.045,H*.045);
+    const insets=' marL="'+u(Math.max(dx*2,0))+'" marR="'+u(Math.max(-2*dx,0))+'" marT="'+u(Math.max(0,2*dy))+'" marB="'+u(Math.max(-2*dy,0))+'"';
+    const border=['L','R','T','B'].map(b=>'<a:ln'+b+' w="'+u(.9)+'">'+fill(a===0&&j!==0?'DAE0E4':'B1BEC8')+'<a:prstDash val="solid"/></a:ln'+b+'>').join('');
+    return '<a:tc><a:txBody><a:bodyPr wrap="none"/><a:lstStyle/><a:p><a:pPr algn="ctr"><a:buNone/></a:pPr><a:r><a:rPr lang="zh-CN" sz="'+fs+'" b="'+Number(r.bold)+'">'+fill(r.ink.slice(1))+'<a:latin typeface="'+r.font+'"/><a:ea typeface="'+r.font+'"/></a:rPr><a:t>'+xml(r.text)+'</a:t></a:r></a:p></a:txBody><a:tcPr '+insets+' anchor="ctr">'+border+fill(fills[a][j])+'</a:tcPr></a:tc>'
+   }).join('')+'</a:tr>'
+  }).join('');
+  return '<p:graphicFrame><p:nvGraphicFramePr>'+prop+'<p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr><p:xfrm>'+off+'</p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr/><a:tblGrid>'+cols+'</a:tblGrid>'+body+'</a:tbl></a:graphicData></a:graphic></p:graphicFrame>'
+ }).join('');
+ const key='ppt/slides/_rels/slide1.xml.rels';
+ f[key]=enc(new TextDecoder().decode(f[key]).replace('</Relationships>',rels+'</Relationships>'));
+ return objects
+}

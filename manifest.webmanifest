@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "冰果 PPT · 图片转可编辑 PPT",
+  "short_name": "冰果 PPT",
+  "lang": "zh-CN",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "background_color": "#f5f8fe",
+  "theme_color": "#185ed5",
+  "icons": [
+    {
+      "src": "app-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "app-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
