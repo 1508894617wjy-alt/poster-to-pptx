@@ -1,0 +1,24 @@
+冰果 PPT / Browser edition
+The site runs inference and PPTX export in the visitor's browser.
+
+PP-OCRv4 Chinese detection and recognition models by PaddleOCR contributors,
+ONNX distribution from RapidOCR (rapidocr-onnxruntime 1.4.4).
+https://github.com/PaddlePaddle/PaddleOCR
+https://github.com/RapidAI/RapidOCR
+Apache License 2.0, see LICENSE-APACHE.txt
+det.bin and rec.bin are gzip-compressed ch_PP-OCRv4_det_infer.onnx and
+ch_PP-OCRv4_rec_infer.onnx. No changes to model weights. chars.json
+uses model metadata with CTC blank and space added.
+
+ONNX Runtime Web 1.20.1
+Copyright (c) Microsoft Corporation. All rights reserved.
+https://github.com/microsoft/onnxruntime
+MIT license in LICENSE-ORT.txt. See also ThirdPartyNotices.txt.
+ort.bin is the gzip-compressed ort-wasm-simd-threaded.wasm.
+The runtime JS and MJS files originate from the npm distribution.
+
+Slide skeleton generated using python-pptx.
+https://github.com/scanny/python-pptx
+
+Pixel avatar inspired by 高冰果 in 潜艇伟伟迷's 植物大战僵尸杂交版.
+Unofficial fan artwork. No affiliation or endorsement implied.
