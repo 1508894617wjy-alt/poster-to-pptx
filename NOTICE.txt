@@ -22,3 +22,6 @@ https://github.com/scanny/python-pptx
 
 Pixel avatar inspired by 高冰果 in 潜艇伟伟迷's 植物大战僵尸杂交版.
 Unofficial fan artwork. No affiliation or endorsement implied.
+
+u2p.bin — U²-NetP, Xuebin Qin et al., https://github.com/xuebinqin/U-2-Net (Apache-2.0, LICENSE-U2NET.txt).
+Unmodified ONNX from https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx , repacked with gzip. Unpacked SHA-256 309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8.

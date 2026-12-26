@@ -167,7 +167,7 @@ $('keep').onchange=$('only').onchange=()=>{setDrawing(false);select(selected)};$
 $('pending').onclick=()=>{pending=true;list()};$('all').onclick=()=>{pending=false;list()};
 function setZoom(b){page.style.width=b?'200%':'100%';$('bigger').textContent=b?'适应宽度':'放大 2 倍';page.style.touchAction=b?'pan-x pan-y':'none'}
 $('bigger').onclick=()=>{setZoom(page.style.width!=='200%');display()};
-function setDrawing(b){drawing=b;for(let [k,v] of [['draw','text'],['addPhoto','photo'],['addIcon','icon']])$(k).classList.toggle('on',b&&tool===v);page.style.cursor=b?'crosshair':'pointer';page.style.touchAction=b?'none':'pan-x pan-y';$('guide').textContent=b&&tool!=='text'?'拖出完整的'+kindName[tool]+'边界，避开其他文字和图层。':b?'按住拖动，框住一行字。选区内会用周围底色填充，请避开照片和边线。':'点击文字直接改。漏识别时选「补框」。预览与实际字体可能略有差异。'}
+function setDrawing(b){drawing=b;for(let [k,v] of [['draw','text'],['addPhoto','photo'],['addIcon','icon'],['protect','doc'],['subjectBtn','subject']])$(k).classList.toggle('on',b&&tool===v);page.style.cursor=b?'crosshair':'pointer';page.style.touchAction=b?'none':'pan-x pan-y';$('guide').textContent=b&&tool==='subject'?'拖框圈住一个主体，四周留出空白。框内文字将跟随图片移动。':b&&tool!=='text'?'拖出完整的'+kindName[tool]+'边界，避开其他文字和图层。':b?'按住拖动，框住一行字。选区内会用周围底色填充，请避开照片和边线。':'点击文字直接改。漏识别时选「补框」。预览与实际字体可能略有差异。'}
 
 for(let v of ['edit','clean','orig'])$(v+'View').onclick=()=>{mode=v;setDrawing(false);display()};
 function pos(e){let b=page.getBoundingClientRect();return [Math.round(Math.max(0,Math.min(page.width,(e.clientX-b.left)*page.width/b.width))),Math.round(Math.max(0,Math.min(page.height,(e.clientY-b.top)*page.height/b.height)))]}
@@ -178,7 +178,7 @@ page.onpointercancel=()=>{anchor=null;display()};
 page.onpointerup=async e=>{
  if(!anchor||!e.isPrimary)return;let b=rect(e);anchor=null;$('notice').textContent='';
  if(!drawing){
-  let [x,y]=pos(e);let hits=rows.filter(z=>{let [a,b,w,h]=z.box;return a<=x&&x<a+w&&b<=y&&y<b+h});let r=hits.find(active)||hits[0];if(r)select(r.id,true);return
+  let [x,y]=pos(e);if(selectedLayers().some(l=>l.kind==='doc'&&hit(l.box,x,y)))return error(Error('此处已整图保护。点击对应图层标签可解除。'));let hits=rows.filter(z=>{let [a,b,w,h]=z.box;return a<=x&&x<a+w&&b<=y&&y<b+h});let r=hits.find(active)||hits[0];if(r)select(r.id,true);return
  }
  display();if(Math.min(b[2],b[3])<5)return;
  if(tool!=='text')return addCrop(b);
@@ -195,7 +195,7 @@ $('save').onclick=async()=>{
  }catch(e){error(e);$('status').textContent=''}finally{busy=false;display()}
 }
 
-const kindName={photo:'图片',icon:'图标',table:'表格'};
+const kindName={subject:'独立主体',doc:'整图保护',photo:'图片',icon:'图标',table:'表格'};
 function keepCell(z){return $('keep').checked&&!$('only').checked&&layers.some(l=>l.on&&l.grid?.some(row=>row.includes(z)))}
 function selectedLayers(){return $('only').checked?[]:layers.filter(l=>l.on&&(!l.grid||!$('keep').checked))}
 function owner(z){return selectedLayers().find(l=>l.kind==='table'?l.grid.some(row=>row.includes(z)):hit(l.box,midX(z),midY(z)))}
@@ -211,21 +211,29 @@ function layerList(){
   box.onmouseleave=display;
   box.onclick=()=>{
    if(!l.on&&layers.some(t=>t.on&&overlap(t.box,l.box)))return error(Error('请先关掉重叠图层。'));
-   if(l.manual)layers.splice(i,1);else l.on=!l.on;
+   if(l.manual){layers.splice(i,1);for(const old of l.restore||[])if(!layers.some(t=>t.on&&overlap(t.box,old.box)))old.on=true}else l.on=!l.on;
    $('notice').textContent='';select(selected)
   };
   list.append(box)
  });
- $('addPhoto').disabled=$('addIcon').disabled=$('only').checked;
+ $('subjectBtn').disabled=$('protect').disabled=$('addPhoto').disabled=$('addIcon').disabled=$('only').checked;
  $('cutsInfo').textContent=$('only').checked?'仅改字模式已暂停分层。':layers.length?'点击标签取消或恢复。手动框选的图层点一次即可移除。':'未找到可靠的独立图层，可手动框选图片或图标。';
 }
 function addCrop(b){
+ if(tool==='subject')return startSubject(b);
+ if(tool==='doc'){
+  if(rows.some(z=>z.changed&&hit(b,midX(z),midY(z))))return error(Error('区域内有改动，请先恢复对应文字。'));
+  const conflicts=layers.filter(l=>l.on&&overlap(l.box,b));
+  if(conflicts.some(l=>intersect(l.box,b)<.82*area(l.box)))return error(Error('请框住完整对象，或先关闭相交图层。'));
+  for(const l of conflicts)l.on=false;
+  const l=cut('doc',b,true);l.restore=conflicts;layers.push(l);setDrawing(false);select(selected);return
+ }
  if(layers.some(l=>l.on&&overlap(l.box,b)))return error(Error('请先关掉重叠图层，再重新框选。'));
  if(rows.some(z=>active(z)&&overlap(z.box,b)))return error(Error('框内有可编辑文字，请先取消对应文字框。'));
  if(layers.length>=60)return error(Error('本页图层过多。'));
  layers.push(cut(tool,b,true));setDrawing(false);select(selected)
 }
-for(const [id,kind] of [['addPhoto','photo'],['addIcon','icon'],['draw','text']])$(id).onclick=()=>{
+for(const [id,kind] of [['addPhoto','photo'],['addIcon','icon'],['protect','doc'],['subjectBtn','subject'],['draw','text']])$(id).onclick=()=>{
  const next=!drawing||tool!==kind;tool=kind;setDrawing(next);mode='edit';display()
 };
 // Match glyph ink against the actual crop, excluding the invisible advance after punctuation.
@@ -287,4 +295,29 @@ function harmonize(){
    Object.assign(z,Object.assign(z.original,{font:num?'Times New Roman':'宋体',bold:true,size:num&&z.rect[3]*1.38<size*1.13?z.rect[3]*1.38:size||z.size}))
   }
  }
+}
+
+
+async function applyPlan(plan){
+ const prev=layers.slice();
+ layers=plan.map(t=>{
+  let l;
+  if(t.kind==='table'){
+   if(t.legacy)l=prev.find(o=>o.grid&&o.box.join()===t.box.join());
+   else l=table(t.indices.map(r=>r.map(i=>rows[i])),t.xs,t.ys);
+  }else l=cut(t.kind,t.box);
+  if(!l)throw Error('原表格与提案不匹配');
+  l.reason=t.reason||'原始识别';return l
+ });
+ harmonize();
+ for(const t of plan.filter(x=>x.indices)){
+  const l=layers[plan.indexOf(t)];
+  l.guided=true;
+  l.grid.forEach((row,i)=>row.forEach((z,j)=>{
+   const numeric=/^[0-9.,+% -]+$/.test(z.text);
+   const size=Math.min(z.rect[3]*(numeric?1.32:1.044),.67*(l.ys[i+1]-l.ys[i]));
+   Object.assign(z,{font:'微软雅黑',size,bold:i===0&&l.grid.length>4});
+  }))
+ }
+ select(selected);display()
 }

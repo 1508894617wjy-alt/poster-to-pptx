@@ -13,13 +13,16 @@ async function offline(action){
   reg.active.postMessage(action,[channel.port2])
  })
 }
-if('serviceWorker' in navigator&&window.isSecureContext){
+if(location.hostname==='127.0.0.1'){
+ setup.parentElement.hidden=true;
+ document.querySelector('a[href="example.html"]')?.remove();
+}else if('serviceWorker' in navigator&&window.isSecureContext){
  navigator.serviceWorker.register('./sw.js').then(async()=>{
    setup.hidden=false;
    if(await offline('status')){hint.textContent=ready;setup.textContent='更新离线文件'}
  }).catch(()=>{hint.textContent='当前浏览器未开放离线缓存，仍可在线使用。'});
  setup.onclick=async()=>{
-  setup.disabled=true;hint.textContent='正在保存程序和识别模型，约 20 MB…';
+  setup.disabled=true;hint.textContent='正在保存程序和识别模型，约 24 MB…';
   try{if(await offline('prepare')){hint.textContent=ready;setup.textContent='更新离线文件'}
   else throw Error()}catch{hint.textContent='未能完成缓存，请检查网络及可用空间后重试。'}finally{setup.disabled=false}
  }

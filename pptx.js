@@ -55,9 +55,10 @@ function extraXml(split,f,u,px,id){
     measure.font=(r.bold?'bold ':'')+sz+'px "'+r.font+'",sans-serif';
     const fs=Math.round(px*100*Math.min(sz,sz*(W-3)/Math.max(1,measure.measureText(r.text).width)));
     if(fs<100)throw Error('单元格内容过长，请缩短或取消表格分层。');
-    const dx=clamp(r.x+.5*r.w-(xs[j]+W/2),-W*.08,W*.08),dy=H<32?-.42:clamp(r.y+.5*r.h-(ys[a]+H/2),-H*.045,H*.045);
+    const dx=clamp(r.x+.5*r.w-(xs[j]+W/2),-W*(l.guided?.40:.08),W*(l.guided?.40:.08)),dy=H<32?-.42:clamp(r.y+.5*r.h-(ys[a]+H/2),-H*.045,H*.045);
     const insets=' marL="'+u(Math.max(dx*2,0))+'" marR="'+u(Math.max(-2*dx,0))+'" marT="'+u(Math.max(0,2*dy))+'" marB="'+u(Math.max(-2*dy,0))+'"';
-    const border=['L','R','T','B'].map(b=>'<a:ln'+b+' w="'+u(.9)+'">'+fill(a===0&&j!==0?'DAE0E4':'B1BEC8')+'<a:prstDash val="solid"/></a:ln'+b+'>').join('');
+    const dark=parseInt(fills[a][j].slice(0,2),16)<80;
+    const border=['L','R','T','B'].map(b=>'<a:ln'+b+' w="'+u(.9)+'">'+fill(dark?'244664':a===0&&j!==0?'DAE0E4':'B1BEC8')+'<a:prstDash val="solid"/></a:ln'+b+'>').join('');
     return '<a:tc><a:txBody><a:bodyPr wrap="none"/><a:lstStyle/><a:p><a:pPr algn="ctr"><a:buNone/></a:pPr><a:r><a:rPr lang="zh-CN" sz="'+fs+'" b="'+Number(r.bold)+'">'+fill(r.ink.slice(1))+'<a:latin typeface="'+r.font+'"/><a:ea typeface="'+r.font+'"/></a:rPr><a:t>'+xml(r.text)+'</a:t></a:r></a:p></a:txBody><a:tcPr '+insets+' anchor="ctr">'+border+fill(fills[a][j])+'</a:tcPr></a:tc>'
    }).join('')+'</a:tr>'
   }).join('');

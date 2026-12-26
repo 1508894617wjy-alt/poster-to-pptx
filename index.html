@@ -10,18 +10,18 @@ body{background:linear-gradient(#f8faff,#eff4fb);min-height:100vh}header{padding
 <div id="notice" role="alert"></div><div id="loader" hidden><div class="spinner"></div><span id="progress" role="status">读取图片…</span><p>处理速度取决于设备和网络。也可以跳过识别，自行框选。</p><button id="manual">跳过，手动框选</button></div>
 <div id="start">
 <div class="intro"><span class="tag">图片转可编辑 PPT</span>
-<h1>图片里的字，<br><em>点一下就能改。</em></h1>
-<p>拖入海报，识别文字，拆分照片、图标和规则表格。<br>下载 PPTX，在 WPS 或 PowerPoint 里接着编辑。</p>
+<h1>字能改，图能移。<br><em>一张海报变 PPT。</em></h1>
+<p>拖入海报，点字就能改。用「智能抠图」框住人物或产品，检查移走后的背景。<br>下载 PPTX，在 WPS 或 PowerPoint 里接着编辑。</p>
 <div class="flex"><button class="blue" id="pick">＋ 选择图片</button><button id="example">试用示例 →</button></div>
 <small>PNG、JPG、WebP · 最大 25 MB · 支持粘贴截图</small></div>
 <div class="stage"><div class="sheet"><div class="strip"><span>六月运行记录</span><span>···</span></div><div class="card"><small>处理量（吨）</small><strong>360</strong><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
 <div class="call"><span>修改文字</span><b>384<span class="cursor"></span></b><span class="tick">✓</span></div><img src="icon.jpg" alt="像素高冰果"></div>
-<div class="desc">首次识别需加载约 17 MB 模型和运行库，之后可复用缓存。分层为自动估计，复杂背景请检查底图。</div></div>
+<div class="desc">在线版首次识别约 17 MB，首次抠图另加载约 4 MB。分层为自动估计，复杂背景请检查底图。</div></div>
 <section id="work" hidden>
 <article><div class="bar"><div class="tabs"><button id="editView" class="on">点字修改</button><button id="cleanView">检查底图</button><button id="origView">对照原图</button></div><div class="tabs"><button id="draw">＋ 补框</button><button id="bigger">放大 2 倍</button></div></div>
 <div id="viewport"><canvas id="page" aria-label="点击要改的字"></canvas></div>
 <div class="bar"><div id="stats"></div><span class="hint">蓝框改字 · 绿框分层 · 橙框保留原图</span></div>
-<p id="guide">点原图中的字直接修改。漏识别时选「补框」，在干净背景上拖出一行字。</p><div class="bar"><b>图片与表格</b><div class="tabs"><button id="addPhoto">框图片</button><button id="addIcon">框图标</button></div></div><div id="cuts"></div><label id="keepLabel" hidden><input type="checkbox" id="keep"> 保留表格原貌，仅把改过的单元格转成文本框</label><p id="cutsInfo"></p></article>
+<p id="guide">点文字直接改字。选「智能抠图」，拖框圈住人物、产品或图标。漏识别时选「补框」，在干净背景上拖出一行字。</p><div class="bar"><b>分层与保护</b><div class="tabs"><button id="subjectBtn">智能抠图</button><button id="protect" title="框住证书、文件或截图，内部文字跟随图片">整图保护</button><button id="addPhoto">框图片</button><button id="addIcon">框图标</button></div></div><div id="cuts"></div><label id="keepLabel" hidden><input type="checkbox" id="keep"> 保留表格原貌，仅把改过的单元格转成文本框</label><p id="cutsInfo"></p></article>
 <aside><div class="bar"><b>文字校对</b><div class="tabs"><button id="all" class="on">全部</button><button id="pending">待核对</button></div></div>
 <input type="text" id="search" placeholder="查找文字或数字" aria-label="查找文字或数字">
 <div id="regions"></div>
@@ -32,6 +32,19 @@ body{background:linear-gradient(#f8faff,#eff4fb);min-height:100vh}header{padding
 <label><input id="only" type="checkbox"> 仅转换我改过的地方</label>
 <button id="save" class="blue">下载 PPTX</button><p id="status" role="status"></p><p>其余内容保留在底图中。请核对数字和单位。图标是独立位图。复杂排版可能漏识别。</p>
 </aside></section>
-<div style="text-align:center;margin:20px auto 0;font-size:13px;color:#566683"><button id="setup" hidden>准备离线使用</button> <button id="install" hidden>安装到电脑</button>　<a href="bingguo-layers.zip" download>下载 Agent 技能包</a><p id="installInfo" role="status">可从浏览器菜单安装网页。离线使用前请先缓存识别模型。</p></div><footer>憨厚高冰果　·　<a href="example.html">精修案例</a>　·　<a href="https://github.com/1508894617wjy-alt/poster-to-pptx">GitHub 项目与说明</a>　·　<a href="NOTICE.txt">开源组件</a></footer>
+<div style="text-align:center;margin:20px auto 0;font-size:13px;color:#566683"><button id="setup" hidden>准备离线使用</button> <button id="install" hidden>安装到电脑</button>　<a href="Bingguo-Windows.zip" download>免费下载 Windows 安装包</a>　<a href="bingguo-layers.zip" download>下载 Agent 技能包</a><p id="installInfo" role="status">可从浏览器菜单安装网页。离线使用前请先缓存识别模型。</p></div><footer>憨厚高冰果　·　<a href="example.html">精修案例</a>　·　<a href="https://github.com/1508894617wjy-alt/poster-to-pptx">GitHub 项目与说明</a>　·　<a href="NOTICE.txt">开源组件</a></footer>
 </main>
-<script src="pptx.js"></script><script src="layers.js"></script><script src="app.js"></script><script src="install.js"></script></html>
+<style>
+#matteDialog{width:min(960px,93vw);max-height:92vh;padding:20px;border:0;border-radius:18px;color:#173451}#matteDialog::backdrop{background:#102c4bb0}
+#matteDialog h2{margin:0 0 8px;font-size:21px}#matteDialog p{font-size:14px;line-height:1.65;margin:8px 0}
+.cutRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}.pair b{font-size:14px}.pair canvas{display:block;width:100%;height:auto;margin-top:6px;background:repeating-conic-gradient(#e1e7ee 0 25%,#f8fafc 0 50%) 0 / 18px 18px}
+#foreground{cursor:crosshair;touch-action:none}#matteDialog button.on,#acceptCut,#subjectBtn{background:#086460;color:white}#penSize{width:104px}
+.freeLinks{font-size:14px;line-height:1.75}.freeLinks a{color:#055d65;text-underline-offset:3px}
+</style>
+<dialog id="matteDialog"><h2>移走主体，看看底图</h2>
+<p>在左图涂抹修边，松手查看结果。检查头发、细线和阴影，满意后再加入 PPT。</p>
+<div class="cutRow"><button id="includePen" class="on">＋ 保留</button><button id="excludePen">－ 擦除</button><label>笔刷 <input id="penSize" type="range" min="1" max="28" value="6"></label><button id="resetCut">重置修边</button></div>
+<div class="pair"><div><b>独立主体 · 可修边</b><canvas id="foreground"></canvas></div><div><b>移走后的背景</b><canvas id="backdrop"></canvas></div></div>
+<p id="cutHint" role="status"></p><div class="cutRow"><button id="acceptCut">加入 PPT 图层</button><button id="pngCut">下载透明 PNG</button><button id="cancelCut">取消</button></div></dialog>
+<script src="pptx.js"></script><script src="layers.js"></script><script src="app.js"></script><script src="subjects.js"></script><script src="install.js"></script></html>

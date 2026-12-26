@@ -1,5 +1,5 @@
 'use strict';
-const prefix='bingguo-pptx-core-',cacheName=prefix+'8.1',files=["app.js","chars.json","det.bin","icon.jpg","index.html","LICENSE-APACHE.txt","LICENSE-ORT.txt","NOTICE.txt","ocr.js","ort-wasm-simd-threaded.mjs","ort.bin","ort.wasm.min.js","pptx.js","rec.bin","ThirdPartyNotices.txt","layers.js","app-192.png","app-512.png","manifest.webmanifest","source.png","install.js"];
+const prefix='bingguo-pptx-core-',cacheName=prefix+'10.0',files=["app.js","chars.json","det.bin","icon.jpg","index.html","LICENSE-APACHE.txt","LICENSE-ORT.txt","NOTICE.txt","ocr.js","ort-wasm-simd-threaded.mjs","ort.bin","ort.wasm.min.js","pptx.js","rec.bin","ThirdPartyNotices.txt","layers.js","app-192.png","app-512.png","manifest.webmanifest","source.png","install.js","subject-worker.js","subjects.js","matte.js","u2p.bin","LICENSE-U2NET.txt"];
 const urls=files.map(n=>new URL(n,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
