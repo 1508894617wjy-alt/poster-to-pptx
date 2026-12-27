@@ -1,24 +1,65 @@
 # PPT Rebuild · by 冰冰瓜瓜猫
 
-Turn a poster into an editable PowerPoint slide
+## Give your agent a screenshot. Say “Make it editable.”
 
-[简体中文](README.md) · **English**
+**Lost the source deck? Start the next revision from the last image you still have.**
 
-**[Open the web app](https://1508894617wjy-alt.github.io/ppt-rebuild/)** · **[Windows installer](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)** · **[Agent skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)** · [Benchmark data](BENCHMARK.md)
+A client sends one PNG and asks for two changes. Update the June figure from 360 to 384 and swap the second photo. Keep the layout.
 
-Change a number, move a product, or replace a photo when the only source you have is an image. Drop in a PNG, JPEG or WebP and export a PPTX you can keep editing in WPS Presentation or Microsoft PowerPoint. Free to use, with no account or API key. The interface is in Chinese. The labels below match the buttons on screen.
+> **You**　📎 poster.png　Make it editable.
 
-## Which parts can you move?
+With the skill installed, your agent can run a local converter that recognizes text, separates candidate images and rebuilds regular tables. Open the resulting **.pptx** in WPS or PowerPoint, click into a title, move a photo or edit a table cell. Keep the deck for the next round of changes.
 
-[**Explore the interactive demo**](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html#en) · [Download the editable PPTX](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) · [Read the test results](AUTO-LAYERS.en.md)
+**[Download the free Agent Skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)** · [Install it](#agent-setup) · [Try the sample PPTX](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) · [简体中文](README.md)
 
-We gave the experimental agent a single water treatment poster without drawing any boxes. It exported **36 text boxes, 9 independent image layers and 1 native table**. Open the demo, select **Toggle layers** to hide a photo, then choose **Remove images** to inspect the background.
+## How much can one image hold?
 
-[![Open the layer viewer. This is the automatic result rendered in WPS.](auto-final.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html#en)
+**36 text boxes · 9 separate image layers · 1 native PowerPoint table**
 
-In the downloaded slide, change the June total from 360 to 384 and manually update the daily average to 16. Parts of the upper right diagram were grouped or split incorrectly, and removal leaves visible marks. The 3D column chart remains a picture.
+These counts come from a single demo poster processed by our experimental agent without hand-drawn boxes. Click the left image to toggle layers or the right image to inspect the background.
 
-> **Availability**　The demo displays a precomputed result. Use the web app or the downloads above to convert your own poster. The current public tools require a selection for precise cutouts. Automatic object selection is still in testing.
+| Opened in WPS | Separate images removed |
+| :---: | :---: |
+| [![Rebuilt poster in WPS](auto-final.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html) | [![Remaining background, text and table](auto-removed.png)](auto-removed.png) |
+
+**Start in the bottom-right corner.** [Download the deck](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) and change June’s 360 to 384. The table has four rows and seven columns. Manually update the daily average from 15 to 16, save the file and reopen it. Then edit it again.
+
+[Toggle layers](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html) · [Original image](source.png) · [Moved layer](auto-move.png) · [Experiment notes](AUTO-LAYERS.en.md)
+
+> **What ships today?** The public skill can start conversion from a short request. Precise cutouts require your agent to specify object regions and may need your input. The box-free demo is a precomputed experiment. Some of the nine layers are fragments. The top-right illustration leaves traces, and the 3D bars do not update with the numbers.
+
+<a id="agent-setup"></a>
+## Install once, then send an image
+
+If your agent can install local skills and run commands, attach the [skill ZIP](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip) and ask it to install `ppt-rebuild-layers`, check dependencies and follow the initial setup in `SKILL.md`.
+
+For a quick conversion, attach your image and say **“Make it editable”** or **“转可编辑”**. If the skill is not selected automatically, mention `$ppt-rebuild-layers` explicitly. For a careful review, ask the agent to separate a specific product, inspect the background and check dates, units and figures.
+
+### Manual setup
+
+Extract [ppt-rebuild-layers.zip](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip) and put the entire `ppt-rebuild-layers` folder in your agent’s skills directory, for example `~/.agents/skills/` for Codex. Use Node.js 20+ with Edge or Chrome. From the skill folder run
+
+```sh
+npm install --ignore-scripts --no-audit --no-fund
+node scripts/convert.cjs --setup
+```
+
+Setup downloads missing components and checks SHA-256 hashes. Reload your skills, attach the image and ask “Use $ppt-rebuild-layers to convert this poster into an editable PPTX at the highest quality. Separate the product and inspect the background.”
+
+For direct command-line use, replace the example box with the left, top, width and height of the object in source pixels. Repeat `--box` for separate objects. Each box must be at least 24 pixels on both axes and at most five million pixels in area.
+
+```sh
+node scripts/convert.cjs poster.png slide.pptx --highest
+node scripts/convert.cjs poster.png product.pptx --highest --box 548,101,458,238
+```
+
+The converter writes a PPTX and a JSON inventory that includes recognized text. The highest setting also exports a background preview and transparent PNGs for explicitly selected subjects. Keep these files private. Check the slide in an office application before delivery.
+
+## Prefer the web or Windows edition?
+
+[Open the web app](https://1508894617wjy-alt.github.io/ppt-rebuild/) · [Download for Windows](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip) · [Review benchmarks and failure cases](BENCHMARK.md)
+
+The converter runs locally without a separate OCR API key. If you use a hosted agent, check how it handles attachments before sharing sensitive images.
 
 ## Move a product without moving the background
 
@@ -50,26 +91,6 @@ For portable use, rename the extracted file to `PPTRebuild.exe` and run it. The 
 ### Browser
 
 The initial OCR download is about 17 MB. The first cutout adds about 4 MB. To prepare for offline use, click **准备离线使用** and wait for confirmation. Install via **安装到电脑** or the browser menu. Allow about 24 MB for cached assets. Repeat setup after clearing site data or upgrading. Downloads and the separate worked example require internet access.
-
-### Agent skill
-
-Extract [ppt-rebuild-layers.zip](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip) and put the entire `ppt-rebuild-layers` folder in your agent’s skills directory, for example `~/.agents/skills/` for Codex. Use Node.js 20+ with Edge or Chrome. From the skill folder run
-
-```sh
-npm install --ignore-scripts --no-audit --no-fund
-node scripts/convert.cjs --setup
-```
-
-Setup downloads missing components and checks SHA-256 hashes. Reload your skills, attach the image and ask “Use $ppt-rebuild-layers to convert this poster into an editable PPTX at the highest quality. Separate the product and inspect the background.”
-
-For direct command-line use, replace the example box with the left, top, width and height of the object in source pixels. Repeat `--box` for separate objects. Each box must be at least 24 pixels on both axes and at most five million pixels in area.
-
-```sh
-node scripts/convert.cjs poster.png slide.pptx --highest
-node scripts/convert.cjs poster.png product.pptx --highest --box 548,101,458,238
-```
-
-The converter writes a PPTX and a JSON inventory that includes recognized text. The highest setting also exports a background preview and transparent PNGs for explicitly selected subjects. Keep these files private. Check the slide in an office application before delivery.
 
 ## What works and what needs review
 

@@ -1,24 +1,76 @@
 # PPT Rebuild · by 冰冰瓜瓜猫
 
-把海报拆成可以改的 PPT
+## 把它装进 Agent。发张图，说一句「转可编辑」。
 
-**简体中文** · [English](README.en.md)
+**源文件没了？把手里最后一张截图，变回下一版 PPT 的起点。**
 
-**[在线使用](https://1508894617wjy-alt.github.io/ppt-rebuild/)**　·　**[免费 Windows 安装包](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)**　·　**[下载 Agent 技能包](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)**　·　[测试结果和失败案例说明](BENCHMARK.md)
+客户发来一张海报，说「六月的 360 改成 384，第二张照片换掉，版式别动」。有了 PPT Rebuild，你可以把原图直接交给 Agent。
 
-只有一张海报，要改数字、移动产品、换一张图片？拖入原图，改好文字，圈住想单独移动的主体，下载 PPTX，在 WPS 或 PowerPoint 里继续编辑。免登录，转换在本机完成，无需 API 密钥。
+> **你**　📎 海报.png　转可编辑
 
-## 一张海报，哪些东西能单独移动？
+Agent 调用本地转换工具，识别文字、寻找可拆出的图片、重建规则表格，交回一份 **能在 WPS / PowerPoint 里接着改的 `.pptx`**。点进标题改两个字，选中照片单独挪，光标落进表格里就能改数字。下一次改稿，直接打开这份 PPT。
 
-[**打开自动分层演示**](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html)　·　[下载这份 PPTX](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)　·　[查看测试方法与结果](AUTO-LAYERS.md)
+**[下载免费 Agent Skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)**　·　[安装教程](#agent-setup)　·　[拿一份 PPT 试改](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)　·　[English](README.en.md)
 
-我们给实验版 Agent 一张水处理模拟海报，没有画框。它导出了 **36 个文本框、9 个独立图片图层和 1 张原生表格**。点下图进入演示，选「逐层开关」隐藏一张照片，再切换到「移走全部图片」，看看原来的位置留下了什么。
+## 一张图，到底能拆多细？
 
-[![点击逐层检查水处理海报，图为自动转换后在 WPS 中的实际显示](auto-final.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html)
+**36 个文本框　＋　9 个独立图片图层　＋　1 张原生表格**
 
-试着把右下角六月的处理量从 360 改成 384。日均量需要手动改为 16。右上方的插图有些部分被合并或切开，移走后仍有残影，立体柱图也还不能直接改数据。
+这是实验版 Agent 拿到下图这一张模拟海报、没有手动画框时交出的结果。点左图开关图层，点右图放大看照片移走后的底图。
 
-> **版本说明**　演示展示本地实验版已生成的结果。要转换自己的海报，请用上方的在线工具或下载版。当前公开版精细抠图需要指定主体，免框选引擎仍在测试。
+| 在 WPS 里打开 | 把独立图片全部移走 |
+| :---: | :---: |
+| [![在 WPS 中打开重建后的海报](auto-final.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html) | [![移走独立图片后，文字和表格仍在原位](auto-removed.png)](auto-removed.png) |
+
+**最值得试的是右下角那张表。** [下载样稿](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)，双击六月的 **360**，把它改成 **384**。这张表有 4 行 7 列，28 个单元格。再把日均量从 15 手动改成 16，保存、关闭、重开，试试能不能再改一次。
+
+[逐层开关图片](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html)　·　[看原图](source.png)　·　[看实际移动效果](auto-move.png)　·　[查看实验记录](AUTO-LAYERS.md)
+
+> **公开版和实验版有什么区别？** 公开 Skill 支持一句话启动转换。精细抠图需要 Agent 根据原图指定主体范围，必要时需要你确认。上面的免框选结果来自实验版，9 个图层包含局部切片。右上插图移开后仍有残影，立体柱图不会跟着数字变化。
+
+<a id="agent-setup"></a>
+## 装一次，以后发图就能用
+
+如果你的 Agent 支持安装本地技能、运行命令，可以把[技能包](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)交给它，直接复制下面这句话。
+
+> 帮我安装附件里的 ppt-rebuild-layers 技能，检查依赖，按 SKILL.md 完成首次准备。装好后告诉我怎么调用。
+
+| 想怎么改 | 发图后可以这样说 |
+| --- | --- |
+| 快速拿到可编辑稿 | **转可编辑** |
+| 交稿前多检查一遍 | **转可编辑，最高标准。核对年份、数字和单位，告诉我哪些地方还得手动改。** |
+| 产品图以后还要换 | **转可编辑，把中间的产品单独拆出来，移开后检查底下有没有残影。** |
+
+### 手动安装
+
+下载并解压 [ppt-rebuild-layers.zip](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)。把解压得到的 `ppt-rebuild-layers` 文件夹完整放进 Agent 的技能目录。使用 Codex 时可放在 `~/.agents/skills/`。在该文件夹打开终端，需要 Node.js 20 以上及 Edge 或 Chrome。首次准备执行
+
+```sh
+npm install --ignore-scripts --no-audit --no-fund
+node scripts/convert.cjs --setup
+```
+
+第二条命令从本站下载缺少的模型与运行库，并核对 SHA-256。重新加载技能后，附上图片，发一句 **「转可编辑」**。如果 Agent 没有自动选中这个技能，直接输入 `用 $ppt-rebuild-layers 转可编辑`。
+
+<details>
+<summary>展开查看命令行调用和输出文件</summary>
+
+
+```sh
+node scripts/convert.cjs "原图.png" "海报.pptx" --highest
+# 需要独立抠图时，按原图的左、上、宽、高替换坐标。可重复传入 --box
+node scripts/convert.cjs "原图.png" "分层.pptx" --highest --box 548,101,458,238
+```
+
+转换阶段只使用本机回环服务和浏览器。输出 PPTX 与含有识别文字的 JSON 清单。最高标准额外生成底图和指定主体的透明 PNG 供 Agent 核查，实机渲染需要本机有相应办公软件。请妥善保管所有输出。
+
+</details>
+
+## 也可以直接用网页或 Windows 版
+
+[打开在线工具](https://1508894617wjy-alt.github.io/ppt-rebuild/)　·　[下载 Windows 离线版](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)　·　[查看测试和失败案例](BENCHMARK.md)
+
+网页和本地转换工具在本机完成识别与导出，无需额外的 OCR API 密钥。使用云端 Agent 时，请先确认它如何处理你上传的图片。
 
 ## 怎样把产品单独拿出来
 
@@ -42,28 +94,13 @@
 | 表格要尽量像原图 | 勾选「保留表格原貌」 | 表格保留在底图，只有改过的单元格另做文本框。其他图片和正文仍会分层 |
 | 只想改几个字 | 勾选「仅转换我改过的地方」 | 只生成改动的文字框，暂停图片和表格分层 |
 
-## 安装到电脑或 Agent
+<a id="安装到电脑或-agent"></a>
 
-**Windows 离线版**　解压上方 ZIP，双击 `PPT-Rebuild-Setup.exe` 并确认，创建桌面快捷方式。无需管理员权限，已含模型和示例，默认浏览器请用新版 Edge 或 Chrome。程序只监听本机回环地址。右键托盘图标退出，90 分钟无资源请求后服务自动停止，重新双击快捷方式即可。也可将程序改名为 `PPTRebuild.exe` 直接运行。卸载时先退出，再删除桌面快捷方式和 `%LOCALAPPDATA%\PPTRebuild\10`。安装包未做代码签名，可对照 [SHA-256 校验清单](SHA256SUMS.txt) 核验，或直接使用网页。
+## 桌面与离线使用
+
+**Windows 离线版**　解压 [Windows 安装包](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)，双击 `PPT-Rebuild-Setup.exe` 并确认，创建桌面快捷方式。无需管理员权限，已含模型和示例，默认浏览器请用新版 Edge 或 Chrome。程序只监听本机回环地址。右键托盘图标退出，90 分钟无资源请求后服务自动停止，重新双击快捷方式即可。也可将程序改名为 `PPTRebuild.exe` 直接运行。卸载时先退出，再删除桌面快捷方式和 `%LOCALAPPDATA%\PPTRebuild\10`。安装包未做代码签名，可对照 [SHA-256 校验清单](SHA256SUMS.txt) 核验，或直接使用网页。
 
 **浏览器离线使用**　用新版桌面 Edge 或 Chrome 打开网页，点「准备离线使用」。看到准备完成后，可通过「安装到电脑」或浏览器菜单把网页装成应用。缓存约 24 MB，包含转换工具、OCR 和示例。精修案例、项目说明及技能包下载需要联网。清理网站数据或升级后请重新准备。
-
-**Agent 使用**　下载并解压 [ppt-rebuild-layers.zip](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)。把解压得到的 `ppt-rebuild-layers` 文件夹完整放进 Agent 的技能目录。使用 Codex 时可放在 `~/.agents/skills/`。在该文件夹打开终端，需要 Node.js 20 以上及 Edge 或 Chrome。首次准备执行
-
-```sh
-npm install --ignore-scripts --no-audit --no-fund
-node scripts/convert.cjs --setup
-```
-
-第二条命令从本站下载缺少的模型与运行库，并核对 SHA-256。重新加载技能后，附上图片并说「用 $ppt-rebuild-layers 转可编辑，最高标准」。也可以直接调用
-
-```sh
-node scripts/convert.cjs "原图.png" "海报.pptx" --highest
-# 需要独立抠图时，按原图的左、上、宽、高替换坐标。可重复传入 --box
-node scripts/convert.cjs "原图.png" "分层.pptx" --highest --box 548,101,458,238
-```
-
-转换阶段只使用本机回环服务和浏览器。输出 PPTX 与含有识别文字的 JSON 清单。最高标准额外生成底图和指定主体的透明 PNG 供 Agent 核查，实机渲染需要本机有相应办公软件。请妥善保管所有输出。
 
 ## 能自动处理到哪一步
 
