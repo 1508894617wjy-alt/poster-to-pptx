@@ -1,18 +1,20 @@
-# Bingguo PPT · Turn a poster into an editable PowerPoint slide
+# PPT Rebuild · by 冰冰瓜瓜猫
+
+Turn a poster into an editable PowerPoint slide
 
 [简体中文](README.md) · **English**
 
-**[Open the web app](https://1508894617wjy-alt.github.io/poster-to-pptx/)** · **[Windows installer](https://1508894617wjy-alt.github.io/poster-to-pptx/Bingguo-Windows.zip)** · **[Agent skill](https://1508894617wjy-alt.github.io/poster-to-pptx/bingguo-layers.zip)** · [Benchmark data](BENCHMARK.md)
+**[Open the web app](https://1508894617wjy-alt.github.io/ppt-rebuild/)** · **[Windows installer](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)** · **[Agent skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)** · [Benchmark data](BENCHMARK.md)
 
 Change a number, move a product, or replace a photo when the only source you have is an image. Drop in a PNG, JPEG or WebP and export a PPTX you can keep editing in WPS Presentation or Microsoft PowerPoint. Free to use, with no account or API key. The interface is in Chinese. The labels below match the buttons on screen.
 
 ## Which parts can you move?
 
-[**Explore the interactive demo**](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.html#en) · [Download the editable PPTX](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.pptx) · [Read the test results](AUTO-LAYERS.en.md)
+[**Explore the interactive demo**](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html#en) · [Download the editable PPTX](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) · [Read the test results](AUTO-LAYERS.en.md)
 
 We gave the experimental agent a single water treatment poster without drawing any boxes. It exported **36 text boxes, 9 independent image layers and 1 native table**. Open the demo, select **Toggle layers** to hide a photo, then choose **Remove images** to inspect the background.
 
-[![Open the layer viewer. This is the automatic result rendered in WPS.](auto-final.png)](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.html#en)
+[![Open the layer viewer. This is the automatic result rendered in WPS.](auto-final.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html#en)
 
 In the downloaded slide, change the June total from 360 to 384 and manually update the daily average to 16. Parts of the upper right diagram were grouped or split incorrectly, and removal leaves visible marks. The 3D column chart remains a picture.
 
@@ -41,9 +43,9 @@ Use **框图片** or **框图标** to draw simple rectangular regions. Blue boxe
 
 ### Windows
 
-Extract [Bingguo-Windows.zip](https://1508894617wjy-alt.github.io/poster-to-pptx/Bingguo-Windows.zip), run `Bingguo-Setup.exe` and confirm. It creates a desktop shortcut for the current user. No administrator privileges are required. Set a recent Edge or Chrome as your default browser. Models and the sample image are included. The executable is unsigned. Compare its hash with [SHA256SUMS.txt](SHA256SUMS.txt) before running, or use the web app.
+Extract [PPT-Rebuild-Windows.zip](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip), run `PPT-Rebuild-Setup.exe` and confirm. It creates a desktop shortcut for the current user. No administrator privileges are required. Set a recent Edge or Chrome as your default browser. Models and the sample image are included. The executable is unsigned. Compare its hash with [SHA256SUMS.txt](SHA256SUMS.txt) before running, or use the web app.
 
-For portable use, rename the extracted file to `Bingguo.exe` and run it. The app listens only on the loopback interface and stops after 90 minutes without local resource requests. Right-click the tray icon to quit. To uninstall, exit the app and remove the shortcut and `%LOCALAPPDATA%\BingguoPPT\10`.
+For portable use, rename the extracted file to `PPTRebuild.exe` and run it. The app listens only on the loopback interface and stops after 90 minutes without local resource requests. Right-click the tray icon to quit. To uninstall, exit the app and remove the shortcut and `%LOCALAPPDATA%\PPTRebuild\10`.
 
 ### Browser
 
@@ -51,14 +53,14 @@ The initial OCR download is about 17 MB. The first cutout adds about 4 MB. To pr
 
 ### Agent skill
 
-Extract [bingguo-layers.zip](https://1508894617wjy-alt.github.io/poster-to-pptx/bingguo-layers.zip) and put the entire `bingguo-layers` folder in your agent’s skills directory, for example `~/.agents/skills/` for Codex. Use Node.js 20+ with Edge or Chrome. From the skill folder run
+Extract [ppt-rebuild-layers.zip](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip) and put the entire `ppt-rebuild-layers` folder in your agent’s skills directory, for example `~/.agents/skills/` for Codex. Use Node.js 20+ with Edge or Chrome. From the skill folder run
 
 ```sh
 npm install --ignore-scripts --no-audit --no-fund
 node scripts/convert.cjs --setup
 ```
 
-Setup downloads missing components and checks SHA-256 hashes. Reload your skills, attach the image and ask “Use $bingguo-layers to convert this poster into an editable PPTX at the highest quality. Separate the product and inspect the background.”
+Setup downloads missing components and checks SHA-256 hashes. Reload your skills, attach the image and ask “Use $ppt-rebuild-layers to convert this poster into an editable PPTX at the highest quality. Separate the product and inspect the background.”
 
 For direct command-line use, replace the example box with the left, top, width and height of the object in source pixels. Repeat `--box` for separate objects. Each box must be at least 24 pixels on both axes and at most five million pixels in area.
 
@@ -86,7 +88,7 @@ We also exported one selected subject from each of seven real posters, including
 
 An earlier automatic run in Edge produced 36 text boxes, four photos, two icons and one native 4 × 7 table on the sample poster. The following sample received additional manual proofreading, background repair and alignment.
 
-[Interactive comparison](https://1508894617wjy-alt.github.io/poster-to-pptx/example.html) · [Download sample PPTX](https://github.com/1508894617wjy-alt/poster-to-pptx/raw/refs/heads/main/editable.pptx) · [Original](source.png) · [Candidate regions](detect.png) · [Rebuilt slide](rebuilt.png) · [Edit script](verify.py)
+[Interactive comparison](https://1508894617wjy-alt.github.io/ppt-rebuild/example.html) · [Download sample PPTX](https://github.com/1508894617wjy-alt/ppt-rebuild/raw/refs/heads/main/editable.pptx) · [Original](source.png) · [Candidate regions](detect.png) · [Rebuilt slide](rebuilt.png) · [Edit script](verify.py)
 
 ![Detail comparison of the worked example](proof.png)
 
@@ -102,4 +104,4 @@ For this example, prior 1920 × 1080 exports of both the rebuilt and edited file
 
 ## Feedback
 
-[Open an issue](https://github.com/1508894617wjy-alt/poster-to-pptx/issues) with reproduction steps, your browser version and a sanitized example. Keep client originals and contact details private.
+[Open an issue](https://github.com/1508894617wjy-alt/ppt-rebuild/issues) with reproduction steps, your browser version and a sanitized example. Keep client originals and contact details private.

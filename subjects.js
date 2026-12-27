@@ -75,4 +75,4 @@ $('resetCut').onclick=()=>{if(locked)return;subject.brush.fill(0);refine()};
 $('acceptCut').onclick=()=>{try{commitSubject(subject);$('matteDialog').close()}catch(e){$('cutHint').textContent=e.message}};
 $('cancelCut').onclick=()=>$('matteDialog').close();
 $('matteDialog').onclose=()=>{subject=null;pen=false;penMode(1)};
-$('pngCut').onclick=()=>{const a=document.createElement('a');a.href=canvasOf(subject.result.fg,subject.b[2],subject.b[3]).toDataURL();a.download='冰果-独立主体.png';a.click()};
+$('pngCut').onclick=()=>{const a=document.createElement('a');a.href=canvasOf(subject.result.fg,subject.b[2],subject.b[3]).toDataURL();a.download='PPT-Rebuild-独立主体.png';a.click()};

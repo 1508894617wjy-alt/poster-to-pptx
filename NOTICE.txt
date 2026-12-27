@@ -1,4 +1,4 @@
-冰果 PPT / Browser edition
+PPT Rebuild · by 冰冰瓜瓜猫 / Browser edition
 The site runs inference and PPTX export in the visitor's browser.
 
 PP-OCRv4 Chinese detection and recognition models by PaddleOCR contributors,

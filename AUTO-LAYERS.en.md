@@ -1,10 +1,10 @@
-# Bingguo PPT · Automatic layer extraction preview
+# PPT Rebuild · by 冰冰瓜瓜猫 · Automatic layer extraction preview
 
-[简体中文](AUTO-LAYERS.md) · [Editable sample](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.pptx) · [Source](source.png) · [Largest layer moved](auto-move.png) · [Extracted images removed](auto-removed.png)
+[简体中文](AUTO-LAYERS.md) · [Editable sample](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) · [Source](source.png) · [Largest layer moved](auto-move.png) · [Extracted images removed](auto-removed.png)
 
-We gave the experimental agent one [existing demo poster](https://github.com/1508894617wjy-alt/poster-to-pptx/blob/main/source.png) without drawing boxes. It exported **36 text boxes, 9 independent image layers and 1 native table**. This preview contains the results of a local experiment. The web app and the previous skill still use their existing controls.
+We gave the experimental agent one [existing demo poster](https://github.com/1508894617wjy-alt/ppt-rebuild/blob/main/source.png) without drawing boxes. It exported **36 text boxes, 9 independent image layers and 1 native table**. This preview contains the results of a local experiment. The web app and the previous skill still use their existing controls.
 
-[![Original layout in WPS](auto-final.png)](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.pptx)
+[![Original layout in WPS](auto-final.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)
 
 ## Try an edit
 
@@ -12,7 +12,7 @@ We gave the experimental agent one [existing demo poster](https://github.com/150
 2. Move the second photo in the middle column to the left. Check the adjacent text and the old photo location.
 3. [Inspect the slide with extracted images removed](auto-removed.png). Look for artifacts under the top photo and in the upper right diagram. The table is editable. The 3D bar chart is still an image. The nine layers include fragments of larger objects.
 
-Open the [interactive demo](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.html#en) to toggle layers. The WPS images are actual renders. The interactive layer view keeps the source lettering to show cutout edges. The demo requires no model installation and contains no conversion engine.
+Open the [interactive demo](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html#en) to toggle layers. The WPS images are actual renders. The interactive layer view keeps the source lettering to show cutout edges. The demo requires no model installation and contains no conversion engine.
 
 ## Validation
 

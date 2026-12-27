@@ -1,18 +1,20 @@
-# 冰果 PPT · 把海报拆成可以改的 PPT
+# PPT Rebuild · by 冰冰瓜瓜猫
+
+把海报拆成可以改的 PPT
 
 **简体中文** · [English](README.en.md)
 
-**[在线使用](https://1508894617wjy-alt.github.io/poster-to-pptx/)**　·　**[免费 Windows 安装包](https://1508894617wjy-alt.github.io/poster-to-pptx/Bingguo-Windows.zip)**　·　**[下载 Agent 技能包](https://1508894617wjy-alt.github.io/poster-to-pptx/bingguo-layers.zip)**　·　[测试结果和失败案例说明](BENCHMARK.md)
+**[在线使用](https://1508894617wjy-alt.github.io/ppt-rebuild/)**　·　**[免费 Windows 安装包](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)**　·　**[下载 Agent 技能包](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)**　·　[测试结果和失败案例说明](BENCHMARK.md)
 
 只有一张海报，要改数字、移动产品、换一张图片？拖入原图，改好文字，圈住想单独移动的主体，下载 PPTX，在 WPS 或 PowerPoint 里继续编辑。免登录，转换在本机完成，无需 API 密钥。
 
 ## 一张海报，哪些东西能单独移动？
 
-[**打开自动分层演示**](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.html)　·　[下载这份 PPTX](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.pptx)　·　[查看测试方法与结果](AUTO-LAYERS.md)
+[**打开自动分层演示**](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html)　·　[下载这份 PPTX](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)　·　[查看测试方法与结果](AUTO-LAYERS.md)
 
 我们给实验版 Agent 一张水处理模拟海报，没有画框。它导出了 **36 个文本框、9 个独立图片图层和 1 张原生表格**。点下图进入演示，选「逐层开关」隐藏一张照片，再切换到「移走全部图片」，看看原来的位置留下了什么。
 
-[![点击逐层检查水处理海报，图为自动转换后在 WPS 中的实际显示](auto-final.png)](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.html)
+[![点击逐层检查水处理海报，图为自动转换后在 WPS 中的实际显示](auto-final.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html)
 
 试着把右下角六月的处理量从 360 改成 384。日均量需要手动改为 16。右上方的插图有些部分被合并或切开，移走后仍有残影，立体柱图也还不能直接改数据。
 
@@ -42,18 +44,18 @@
 
 ## 安装到电脑或 Agent
 
-**Windows 离线版**　解压上方 ZIP，双击 `Bingguo-Setup.exe` 并确认，创建桌面快捷方式。无需管理员权限，已含模型和示例，默认浏览器请用新版 Edge 或 Chrome。程序只监听本机回环地址。右键托盘图标退出，90 分钟无资源请求后服务自动停止，重新双击快捷方式即可。也可将程序改名为 `Bingguo.exe` 直接运行。卸载时先退出，再删除桌面快捷方式和 `%LOCALAPPDATA%\BingguoPPT\10`。安装包未做代码签名，可对照 [SHA-256 校验清单](SHA256SUMS.txt) 核验，或直接使用网页。
+**Windows 离线版**　解压上方 ZIP，双击 `PPT-Rebuild-Setup.exe` 并确认，创建桌面快捷方式。无需管理员权限，已含模型和示例，默认浏览器请用新版 Edge 或 Chrome。程序只监听本机回环地址。右键托盘图标退出，90 分钟无资源请求后服务自动停止，重新双击快捷方式即可。也可将程序改名为 `PPTRebuild.exe` 直接运行。卸载时先退出，再删除桌面快捷方式和 `%LOCALAPPDATA%\PPTRebuild\10`。安装包未做代码签名，可对照 [SHA-256 校验清单](SHA256SUMS.txt) 核验，或直接使用网页。
 
 **浏览器离线使用**　用新版桌面 Edge 或 Chrome 打开网页，点「准备离线使用」。看到准备完成后，可通过「安装到电脑」或浏览器菜单把网页装成应用。缓存约 24 MB，包含转换工具、OCR 和示例。精修案例、项目说明及技能包下载需要联网。清理网站数据或升级后请重新准备。
 
-**Agent 使用**　下载并解压 [bingguo-layers.zip](https://1508894617wjy-alt.github.io/poster-to-pptx/bingguo-layers.zip)。把解压得到的 `bingguo-layers` 文件夹完整放进 Agent 的技能目录。使用 Codex 时可放在 `~/.agents/skills/`。在该文件夹打开终端，需要 Node.js 20 以上及 Edge 或 Chrome。首次准备执行
+**Agent 使用**　下载并解压 [ppt-rebuild-layers.zip](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)。把解压得到的 `ppt-rebuild-layers` 文件夹完整放进 Agent 的技能目录。使用 Codex 时可放在 `~/.agents/skills/`。在该文件夹打开终端，需要 Node.js 20 以上及 Edge 或 Chrome。首次准备执行
 
 ```sh
 npm install --ignore-scripts --no-audit --no-fund
 node scripts/convert.cjs --setup
 ```
 
-第二条命令从本站下载缺少的模型与运行库，并核对 SHA-256。重新加载技能后，附上图片并说「用 $bingguo-layers 转可编辑，最高标准」。也可以直接调用
+第二条命令从本站下载缺少的模型与运行库，并核对 SHA-256。重新加载技能后，附上图片并说「用 $ppt-rebuild-layers 转可编辑，最高标准」。也可以直接调用
 
 ```sh
 node scripts/convert.cjs "原图.png" "海报.pptx" --highest
@@ -89,7 +91,7 @@ node scripts/convert.cjs "原图.png" "分层.pptx" --highest --box 548,101,458,
 
 一张 AI 海报交到手里，六月的处理量要从 360 吨改成 384 吨。除了换数字，还要检查小标题能不能改、照片能不能单独移走、保存之后有没有旧字残留。
 
-[**打开交互演示**](https://1508894617wjy-alt.github.io/poster-to-pptx/example.html) · [下载样稿](https://github.com/1508894617wjy-alt/poster-to-pptx/raw/refs/heads/main/editable.pptx) · [原始海报](source.png) · [识别区域](detect.png) · [试改脚本](verify.py) · [使用说明](#自己试改)
+[**打开交互演示**](https://1508894617wjy-alt.github.io/ppt-rebuild/example.html) · [下载样稿](https://github.com/1508894617wjy-alt/ppt-rebuild/raw/refs/heads/main/editable.pptx) · [原始海报](source.png) · [识别区域](detect.png) · [试改脚本](verify.py) · [使用说明](#自己试改)
 
 ![同一页模拟海报的修改对照](proof.png)
 
@@ -110,7 +112,7 @@ node scripts/convert.cjs "原图.png" "分层.pptx" --highest --box 548,101,458,
 
 ## 自己试改
 
-1. 下载 [editable.pptx](https://github.com/1508894617wjy-alt/poster-to-pptx/raw/refs/heads/main/editable.pptx)，保留原件。在 WPS 演示或 PowerPoint 中打开副本。
+1. 下载 [editable.pptx](https://github.com/1508894617wjy-alt/ppt-rebuild/raw/refs/heads/main/editable.pptx)，保留原件。在 WPS 演示或 PowerPoint 中打开副本。
 2. 点进表格最右一列，分别改处理量与日均量。双击左下方小标题修改文字。点选上方道路排水口的照片，删除它。
 3. 另存、关闭并重开，核对数字、底图残字和版面。需要恢复照片时重新打开原件即可。
 

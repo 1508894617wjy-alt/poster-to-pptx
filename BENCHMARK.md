@@ -1,6 +1,6 @@
 # 可编辑性验证 · 智能抠图第一版
 
-**另见 [免框选自动分层实测](AUTO-LAYERS.md) · [English](AUTO-LAYERS.en.md) · [交互演示](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.html)**
+**另见 [免框选自动分层实测](AUTO-LAYERS.md) · [English](AUTO-LAYERS.en.md) · [交互演示](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html)**
 
 本页测试的是指定范围内的抠图。新版实验需要先在整张海报中找到对象，两种任务的通过率不能直接比较。
 
@@ -40,7 +40,7 @@
 
 原始海报、文字和客户素材不公开。复制本仓库的 matte.js 和 verify.cjs，在 Node.js 下安装 pngjs。在测试目录准备同尺寸的 source.png、背景 bg.png、带真实 Alpha 的前景 fg.png 和 u2netp.mask（320 × 320 按行存放的单通道 uint8 归一化模型输出）。执行 `node verify.cjs 测试目录`，写出 u2netp-fg.png、u2netp-bg.png，打印各分项。请使用新目录。第 0 种背景为浅色渐变，第 1 种为深色带线条渐变。
 
-Windows 版源文件为 Bingguo.cs。构建时将 sw.js 中 files 清单里的站点资源平铺打包为 payload.zip，用 .NET Framework 的 csc.exe 编译 `csc /target:winexe /resource:payload.zip,Assets /reference:System.IO.Compression.dll /out:Bingguo-Setup.exe Bingguo.cs`。
+Windows 版源文件为 PPTRebuild.cs。构建时将 sw.js 中 files 清单里的站点资源平铺打包为 payload.zip，用 .NET Framework 的 csc.exe 编译 `csc /target:winexe /resource:payload.zip,Assets /reference:System.IO.Compression.dll /out:PPT-Rebuild-Setup.exe PPTRebuild.cs`。
 
 
 ## 分项记录

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "冰果 PPT · 图片转可编辑 PPT",
-  "short_name": "冰果 PPT",
+  "name": "PPT Rebuild · 图片转可编辑 PPT",
+  "short_name": "PPT Rebuild",
   "lang": "zh-CN",
   "display": "standalone",
   "start_url": "./",

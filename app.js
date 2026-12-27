@@ -190,7 +190,7 @@ $('save').onclick=async()=>{
  if(busy)return;busy=true;$('notice').textContent='';$('status').textContent='正在生成…';display();
  try{
  let picked=rows.filter(active).map(({id,text,font,bold,ink,size})=>({id,text,font,bold,ink,size}));let data=exportDeck();
- let a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='冰果PPT-'+picked.length+'处.pptx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ let a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='PPT-Rebuild-'+picked.length+'处.pptx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  $('status').textContent='下载已开始。请在 PPT 中移动图片或编辑单元格。'
  }catch(e){error(e);$('status').textContent=''}finally{busy=false;display()}
 }

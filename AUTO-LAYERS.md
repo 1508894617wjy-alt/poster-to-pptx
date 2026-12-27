@@ -1,10 +1,10 @@
-# 冰果 PPT · 免框选分层预览
+# PPT Rebuild · by 冰冰瓜瓜猫 · 免框选分层预览
 
-[English](AUTO-LAYERS.en.md) · [下载可编辑样稿](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.pptx) · [查看原图](source.png) · [移动最大图层](auto-move.png) · [移除全部独立图片](auto-removed.png)
+[English](AUTO-LAYERS.en.md) · [下载可编辑样稿](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) · [查看原图](source.png) · [移动最大图层](auto-move.png) · [移除全部独立图片](auto-removed.png)
 
-这张模拟海报来自[项目已有示例](https://github.com/1508894617wjy-alt/poster-to-pptx/blob/main/source.png)。我们只输入了一张图片，让实验版 Agent 自动找对象，得到 **36 个文本框、9 个独立图片图层和 1 张原生表格**。这里提供实验结果，现有在线版和原技能包仍沿用各自的操作方式。
+这张模拟海报来自[项目已有示例](https://github.com/1508894617wjy-alt/ppt-rebuild/blob/main/source.png)。我们只输入了一张图片，让实验版 Agent 自动找对象，得到 **36 个文本框、9 个独立图片图层和 1 张原生表格**。这里提供实验结果，现有在线版和原技能包仍沿用各自的操作方式。
 
-[![WPS 原位渲染](auto-final.png)](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.pptx)
+[![WPS 原位渲染](auto-final.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)
 
 ## 用一分钟试改
 
@@ -12,7 +12,7 @@
 2. 选中「典型场景」下的第二张照片，向左拖动。检查文字是否还在原位，再观察照片背后的底色。
 3. 对照[移除图片后的页面](auto-removed.png)，留意中间第一张照片原位置和右上「治理路径」的残影。右下的表格能改，左侧立体柱图仍是图像。9 个图层里有被切开的局部，不能当作 9 个完整对象。
 
-打开[在线演示](https://1508894617wjy-alt.github.io/poster-to-pptx/auto-layers.html) 可逐层开关图片。WPS 对照图来自实际渲染。图层预览保留原图文字，用于查看图像边缘。样稿无需安装模型，示例包不含转换引擎。
+打开[在线演示](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html) 可逐层开关图片。WPS 对照图来自实际渲染。图层预览保留原图文字，用于查看图像边缘。样稿无需安装模型，示例包不含转换引擎。
 
 ## 如何理解测试数据
 
