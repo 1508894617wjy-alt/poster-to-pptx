@@ -12,13 +12,13 @@ using System.Reflection;
 [assembly: AssemblyTitle("PPT Rebuild")]
 [assembly: AssemblyCompany("冰冰瓜瓜猫")]
 [assembly: AssemblyProduct("PPT Rebuild · by 冰冰瓜瓜猫")]
-[assembly: AssemblyVersion("10.0.0.0")]
+[assembly: AssemblyVersion("11.0.0.0")]
 class Ice {
  static Dictionary<string,byte[]> files = new Dictionary<string,byte[]>(StringComparer.Ordinal);
  static string prefix = "/"+Guid.NewGuid().ToString("N")+"/";
  static string host;
  static DateTime last=DateTime.UtcNow;
- static readonly string app=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PPTRebuild","10","PPTRebuild.exe");
+ static readonly string app=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PPTRebuild","11","PPTRebuild.exe");
  static readonly string shortcut=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"PPT Rebuild.lnk");
  static void Install(){
   if(MessageBox.Show("将安装到当前用户目录，并在桌面创建或更新「PPT Rebuild」快捷方式。\n图片和识别模型只在本机处理。启动后在默认浏览器中使用。\n\n"+app,"PPT Rebuild · by 冰冰瓜瓜猫",MessageBoxButtons.OKCancel)!=DialogResult.OK)return;
@@ -55,12 +55,14 @@ class Ice {
   }catch(IOException){}catch(SocketException){}
  }
  [STAThread] static int Main(string[] args){
+  bool batch=args.Length>0&&args[0]=="--convert";
   bool test=args.Length==2&&args[0]=="--test";
   try{
-   if(!test&&Path.GetFileName(Application.ExecutablePath).IndexOf("Setup",StringComparison.OrdinalIgnoreCase)>=0){Install();return 0;}
+   if(!batch&&!test&&Path.GetFileName(Application.ExecutablePath).IndexOf("Setup",StringComparison.OrdinalIgnoreCase)>=0){Install();return 0;}
    using(var z=new ZipArchive(Assembly.GetExecutingAssembly().GetManifestResourceStream("Assets"),ZipArchiveMode.Read)){
     foreach(var e in z.Entries)using(var s=e.Open())using(var m=new MemoryStream()){s.CopyTo(m);files.Add(e.Name,m.ToArray());}
    }
+   if(batch)return Batch.Run(new List<string>(args).GetRange(1,args.Length-1).ToArray(),files);
    TcpListener tcp=new TcpListener(IPAddress.Loopback,0);tcp.Start();
    host=tcp.LocalEndpoint.ToString();var url="http://"+host+prefix;
    if(test){using(var f=new StreamWriter(new FileStream(args[1],FileMode.CreateNew)))f.Write(url);}
@@ -75,6 +77,6 @@ class Ice {
     tray.Visible=false;
    }
    tcp.Stop();return 0;
-  }catch(Exception e){if(!test)MessageBox.Show(e.Message,"PPT Rebuild");else File.WriteAllText(args[1]+".error",e.ToString());return 1;}
+  }catch(Exception e){if(batch){Console.Error.WriteLine(e.Message);return 1;}if(!test)MessageBox.Show(e.Message,"PPT Rebuild");else File.WriteAllText(args[1]+".error",e.ToString());return 1;}
  }
 }

@@ -41,7 +41,7 @@ Try changing the orange **56** to **59**, replacing the heading and removing the
 
 | Download | What you get |
 | --- | --- |
-| [Automatic result](https://1508894617wjy-alt.github.io/ppt-rebuild/L7-raw.pptx) | The project processed the PNG into 55 text boxes, one image fragment and a 5 × 7 native table. Some decorative marks were misread. |
+| [Automatic result](https://1508894617wjy-alt.github.io/ppt-rebuild/L7-raw.pptx) | The project processed the PNG into 55 text boxes, five transparent lettering pictures, one icon fragment and a 5 × 7 native table. Some decorative marks were misread. |
 | [Reviewed reconstruction](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) | Guidance and proofreading produced 38 text boxes, 9 picture regions and a 35-cell table. Each chart moves as a whole picture. |
 | [Authoring file](https://1508894617wjy-alt.github.io/ppt-rebuild/editable.pptx) | The design used to create the PNG, including three native charts with editable data. |
 
@@ -49,31 +49,19 @@ Try changing the orange **56** to **59**, replacing the heading and removing the
 
 <a id="agent-setup"></a>
 
-## Install once, then send an image
+## Use from a local agent or Doubao Work
 
-If your agent can install local skills and run commands, attach the [skill ZIP](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip) and ask it to install `ppt-rebuild-layers`, check dependencies and follow the initial setup in `SKILL.md`.
+[Windows with the Doubao skill](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip) · [Installation guide in Chinese](https://1508894617wjy-alt.github.io/ppt-rebuild/doubao.html) · [Full local skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)
 
-For a quick conversion, attach your image and say **“Make it editable”** or **“转可编辑”**. If the skill is not selected automatically, mention `$ppt-rebuild-layers` explicitly. For a careful review, ask the agent to separate a specific product, inspect the background and check dates, units and figures.
+For Doubao Work on Windows, install v11, import the included small `ppt-rebuild-doubao.zip` into the desktop client's skill manager and select the local computer. Local file access and command execution are required. Desktop import and triggering have not been verified inside Doubao. This is a self-import package. Ordinary chat, mobile and cloud tasks cannot launch a program on your PC.
 
-### Manual setup
+For other agents, extract the full skill directory. Run `.\PPT-Rebuild.exe --check` then `.\PPT-Rebuild.exe input.png output.pptx --highest` in the folder. A current Edge or Chrome is required. Models are included. Double-click the portable executable for the local web UI. The optional macOS/Linux entry point needs Node.js 20+, Playwright, Chrome or Chromium and `node scripts/convert.cjs input.png output.pptx --highest`. It has not been tested on those systems.
 
-Extract [ppt-rebuild-layers.zip](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip) and put the entire `ppt-rebuild-layers` folder in your agent’s skills directory, for example `~/.agents/skills/` for Codex. Use Node.js 20+ with Edge or Chrome. From the skill folder run
+## Move styled lettering and inspect the background
 
-```sh
-npm install --ignore-scripts --no-audit --no-fund
-node scripts/convert.cjs --setup
-```
+![WPS exports before and after removing six lettering layers](art-proof.png)
 
-Setup downloads missing components and checks SHA-256 hashes. Reload your skills, attach the image and ask “Use $ppt-rebuild-layers to convert this poster into an editable PPTX at the highest quality. Separate the product and inspect the background.”
-
-For direct command-line use, replace the example box with the left, top, width and height of the object in source pixels. Repeat `--box` for separate objects. Each box must be at least 24 pixels on both axes and at most five million pixels in area.
-
-```sh
-node scripts/convert.cjs poster.png slide.pptx --highest
-node scripts/convert.cjs poster.png product.pptx --highest --box 548,101,458,238
-```
-
-The converter writes a PPTX and a JSON inventory that includes recognized text. The highest setting also exports a background preview and transparent PNGs for explicitly selected subjects. Keep these files private. Check the slide in an office application before delivery.
+The new automatic sample contains five independently movable transparent lettering pictures, including the top-left L7 title. The letters in a picture cannot be typed over without losing the effect. Use `--art x,y,w,h` for an extra lettering selection, or `--box x,y,w,h` for a product. Review the original, the transparent crops, the cleared area and the actual presentation. Detailed photo backgrounds may be left intact. [WPS removal test](art-removed.png) · [Results and limitations](ART-TESTS.md)
 
 ## Prefer the web or Windows edition?
 
@@ -98,7 +86,7 @@ Click **试用示例** (Try sample). In the bottom-center table, click **56** in
 
 Extract [PPT-Rebuild-Windows.zip](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip), run `PPT-Rebuild-Setup.exe` and confirm. It creates a desktop shortcut for the current user. No administrator privileges are required. Set a recent Edge or Chrome as your default browser. Models and the sample image are included. The executable is unsigned. Compare its hash with [SHA256SUMS.txt](SHA256SUMS.txt) before running, or use the web app.
 
-For portable use, rename the extracted file to `PPTRebuild.exe` and run it. The app listens only on the loopback interface and stops after 90 minutes without local resource requests. Right-click the tray icon to quit. To uninstall, exit the app and remove the shortcut and `%LOCALAPPDATA%\PPTRebuild\10`.
+For portable use, rename the extracted file to `PPTRebuild.exe` and run it. The app listens only on the loopback interface and stops after 90 minutes without local resource requests. Right-click the tray icon to quit. To uninstall, exit the app and remove the shortcut and `%LOCALAPPDATA%\PPTRebuild\11`.
 
 ### Browser
 

@@ -8,7 +8,7 @@ body{background:#061222;color:#eaf5ff;padding-top:22px}header b{color:#71e4ff}bu
 <h1 id="title"></h1><p id="sub"></p><nav id="modes"></nav>
 <div id="stage"><img id="base" src="auto-final.png" alt="砾光 L7 模拟任务 / Lunar rover concept"></div>
 <p id="note" aria-live="polite"></p><div id="pick" hidden></div>
-<footer><a class="primary" download href="auto-layers.pptx" id="ppt"></a><a href="L7-raw.pptx" download id="raw"></a><a href="editable.pptx" download id="original"></a><a href="example.html" id="compare"></a><button id="reset"></button><a id="home" href="./"></a></footer><small id="more"></small>
+<footer><a href="art-removed.png">移走五组艺术字</a><a class="primary" download href="auto-layers.pptx" id="ppt"></a><a href="L7-raw.pptx" download id="raw"></a><a href="editable.pptx" download id="original"></a><a href="example.html" id="compare"></a><button id="reset"></button><a id="home" href="./"></a></footer><small id="more"></small>
 <script>
 const boxes=[[472, 137, 856, 407], [52, 201, 132, 132], [52, 351, 132, 132], [52, 501, 132, 132], [1364, 195, 504, 164], [1361, 451, 506, 186], [47, 737, 215, 221], [1362, 733, 503, 185], [803, 11, 149, 90]], $=s=>document.getElementById(s);
 let en=location.hash==="#en",mode=2;
@@ -25,7 +25,7 @@ function draw(n){
  mode=n;$('base').src=paths[n];$('pick').hidden=n!==5;
  layers.forEach(({im,c})=>im.hidden=n!==5||!c.checked);
  [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
- $('note').textContent=tr(['输入只有一张 PNG，数据和工程设定均为虚构。','本次默认输出含 55 个文本框、1 张表格和 1 个图片片段。部分装饰也被当成文字。','在默认识别基础上补框和校对。38 个文本框、9 个独立图片区域和 1 张 5 × 7 原生表格。','左侧相机和取芯钻互换位置，只移动图片以检验分层。','移除 9 张独立图片后，保留文本框、原生表格和底图。','点下方缩略图，看看哪些图片可以单独替换。图表整体移动。','底图保留了页面框架、部分小字、装饰和底色修补痕迹。'],['A single PNG as input. This is a fictional mission with simulated data.','This unreviewed run produced 55 text boxes, a table and one image fragment. Some decoration was misread.','After guided boxes and review, 38 text boxes, 9 image regions and a 5 × 7 native table.','The camera and drill swap places to test their independence.','Text boxes, the table and the background remain.','Select a thumbnail to toggle a region. Charts move as complete pictures.','The base retains frames, some labels, decoration and filled areas.'])[n]
+ $('note').textContent=tr(['输入只有一张 PNG，数据和工程设定均为虚构。','v11 自动拆出 55 个文本框、1 张表格、5 组透明艺术字和 1 个图标片段。部分装饰也被当成文字。','此前的精修示范已补框和校对。38 个文本框、9 个独立图片区域和 1 张 5 × 7 原生表格。','左侧相机和取芯钻互换位置，只移动图片以检验分层。','移除 9 张独立图片后，保留文本框、原生表格和底图。','点下方缩略图，看看哪些图片可以单独替换。图表整体移动。','底图保留了页面框架、部分小字、装饰和底色修补痕迹。'],['A single PNG as input. This is a fictional mission with simulated data.','This unreviewed run produced 55 text boxes, a table, five movable lettering images and one icon fragment. Some decoration was misread.','After guided boxes and review, 38 text boxes, 9 image regions and a 5 × 7 native table.','The camera and drill swap places to test their independence.','Text boxes, the table and the background remain.','Select a thumbnail to toggle a region. Charts move as complete pictures.','The base retains frames, some labels, decoration and filled areas.'])[n]
 }
 function render(){
  document.documentElement.lang=en?'en':'zh-CN';$('lang').textContent=tr('English','简体中文');

@@ -39,7 +39,7 @@ function extraXml(split,f,u,px,id){
  let pics=0,rels='';
  const fill=v=>'<a:solidFill><a:srgbClr val="'+v+'"/></a:solidFill>';
  const objects=split.map((l,i)=>{
-  const [x,y,w,h]=l.box,off='<a:off x="'+u(x)+'" y="'+u(y)+'"/><a:ext cx="'+u(w)+'" cy="'+u(h)+'"/>',prop='<p:cNvPr id="'+(id+i)+'" name="'+kindName[l.kind]+' '+(i+1)+'"/>';
+  const [x,y,w,h]=l.box,off='<a:off x="'+u(x)+'" y="'+u(y)+'"/><a:ext cx="'+u(w)+'" cy="'+u(h)+'"/>',prop='<p:cNvPr id="'+(id+i)+'" name="'+(l.kind==='art'?'透明艺术字':kindName[l.kind])+' '+(i+1)+'"/>';
   if(l.kind!=='table'){
    const n=2+pics++;
    f['ppt/media/image'+n+'.png']=decode(l.cv.toDataURL().split(',')[1]);

@@ -95,7 +95,7 @@ async function openFile(f){
    if(rows.some(t=>t.enabled&&overlap(t.box,r.box))){r.enabled=r.original.enabled=false;r.risk=r.original.risk='框有重叠'}
    rows.push(r)
   });
-  $('keep').checked=false;$('only').checked=false;layers=[];if(rows.length)try{inspectLayers();harmonize()}catch(e){layers=[];$('notice').textContent='分层未完成，仍可改字或手动框选。'}else{iw=w;ih=h;pixels=g.getImageData(0,0,w,h).data}
+  $('keep').checked=false;$('only').checked=false;layers=[];if(rows.length)try{inspectLayers();harmonize();try{artAuto()}catch(e){console.warn('艺术字保留原图',e)}}catch(e){layers=[];$('notice').textContent='分层未完成，仍可改字或手动框选。'}else{iw=w;ih=h;pixels=g.getImageData(0,0,w,h).data}
   $('work').hidden=false;$('search').value='';$('only').checked=false;pending=false;setZoom(false);setDrawing(false);
   select(rows.findIndex(r=>r.enabled)>=0?rows.findIndex(r=>r.enabled):rows.length?0:-1);
   if(!rows.length&&!$('notice').textContent)$('notice').textContent='未识别到文字，请点「补框」自行选取一行。';
@@ -129,9 +129,9 @@ function display(){
   selectedLayers().forEach(l=>frame(l.box,'#009a77',true));rows.forEach(z=>frame(z.box,active(z)?'#278fffaa':'#e69822bb',false));if(r)frame(r.box,'#0856eb',true)
  }
  for(let v of ['edit','clean','orig'])$(v+'View').classList.toggle('on',mode===v);
- $('stats').textContent='识别 '+rows.filter(z=>!z.manual).length+' 处 · '+picked.filter(z=>!owner(z)).length+' 文本框 · '+selectedLayers().filter(l=>l.grid).length+' 表格 · '+selectedLayers().filter(l=>!l.grid).length+' 图片及图标';
+ $('stats').textContent='识别 '+rows.filter(z=>!z.manual).length+' 处 · '+picked.filter(z=>!owner(z)).length+' 文本框 · '+selectedLayers().filter(l=>l.grid).length+' 表格 · '+selectedLayers().filter(l=>!l.grid).length+' 图片及图标（含 '+selectedLayers().filter(l=>l.kind==='art').length+' 组艺术字）';
  $('save').disabled=busy||(!picked.length&&!selectedLayers().length)||picked.some(z=>!z.text.trim());
- $('tip').textContent=r?(!r.text.trim()&&active(r)?'请输入文字或取消选区。':(r.risk?r.risk+'，请对照原图。':'')+(!active(r)?'当前保留原图，输入新字即可启用。':'')):'';
+ $('tip').textContent= r&&owner(r)?.kind==='art'?'已保留为透明图片，导出后可移动。改成普通文字会丢失字效。':r?(!r.text.trim()&&active(r)?'请输入文字或取消选区。':(r.risk?r.risk+'，请对照原图。':'')+(!active(r)?'当前保留原图，输入新字即可启用。':'')):'';
 }
 function list(){
  $('all').classList.toggle('on',!pending);$('pending').classList.toggle('on',pending);
@@ -145,11 +145,23 @@ function list(){
 }
 function select(i,focus=false){
  selected=i;mode='edit';const r=current();$('editor').hidden=!r;
- layerList();if(r){const l=owner(r);$('use').disabled=!!l||!!keepCell(r)&&!r.changed;$('useLabel').textContent=l?.grid?'表格单元格':l?'已并入图片':keepCell(r)?'只转换改过的单元格':'转成文本框';$('word').value=r.text;$('use').checked=l?!!l.grid:keepCell(r)?active(r):r.enabled;$('size').max=r.box[3]*1.5;for(let k of ['ink','size','font'])$(k).value=r[k];$('bold').checked=r.bold}
+ layerList();if(r){const l=owner(r);const art=l?.kind==='art';$('word').readOnly=art;
+ $('artEdit').hidden=!art;
+ for(const i of ['ink','font','bold','size'])$(i).disabled=art;
+ $('use').disabled=!!l||!!keepCell(r)&&!r.changed;$('useLabel').textContent=l?.grid?'表格单元格':l?'已并入图片':keepCell(r)?'只转换改过的单元格':'转成文本框';$('word').value=r.text;$('use').checked=l?!!l.grid:keepCell(r)?active(r):r.enabled;$('size').max=r.box[3]*1.5;for(let k of ['ink','size','font'])$(k).value=r[k];$('bold').checked=r.bold}
  $('status').textContent='';list();display();
  const el=$('regions').querySelector('.on');if(el)$('regions').scrollTop=el.offsetTop-$('regions').firstChild.offsetTop-45;
- if(focus&&r){$('word').focus({preventScroll:true});$('word').select();if(innerWidth<920)$('editor').scrollIntoView({block:'center'})}
+ if(focus&&r&&!$('word').readOnly){$('word').focus({preventScroll:true});$('word').select();if(innerWidth<920)$('editor').scrollIntoView({block:'center'})}
 }
+$('artEdit').onclick=()=>{
+ const z=current(),l=owner(z);if(l?.kind!=='art')return;
+ if(!confirm('转成普通文字会失去渐变、描边和金属质感。继续吗？'))return;
+ l.on=false;
+ if(!enable(z)){l.on=true;return}
+ z.risk='已改用普通文字';z.changed=true;z.restoreArt=l;
+ z.savedBox={patch:z.patch,box:z.box};z.patch=l.patch;z.box=l.box;
+ select(selected,true)
+};
 function overlap(a,b){let [x,y,w,h]=a,[X,Y,W,H]=b;return Math.max(0,Math.min(x+w,X+W)-Math.max(x,X))*Math.max(0,Math.min(y+h,Y+H)-Math.max(y,Y))/Math.min(w*h,W*H)>.12}
 function enable(z){
  if(owner(z)?.grid){z.enabled=true;return true}if(owner(z)){error(Error('请先取消图片分层。'));return false}if(rows.some(r=>r!==z&&active(r)&&overlap(z.box,r.box))){error(Error('此处与已启用文字重叠，请先取消原框。'));return false}
@@ -162,12 +174,15 @@ for(let k of ['word','font','size','bold','ink','use'])$(k).oninput=()=>{
  else if(k!=='use'){r.changed=true;r.text=$('word').value;r.bold=$('bold').checked;r.font=$('font').value;r.ink=$('ink').value;r.size=+$('size').value}
  if(keepCell(r)&&r.changed)$('use').disabled=false;$('use').checked=!!owner(r)?.grid||r.enabled;display();list()
 };
-$('reset').onclick=()=>{const r=current();if(r.manual){rows.splice(selected,1);rows.forEach((z,i)=>{z.id=i;z.original.id=i});select(rows.length?0:-1);return}else Object.assign(r,r.original,{patch:r.patch,changed:false});select(selected)};
+$('reset').onclick=()=>{const r=current();if(r.restoreArt){
+ const t=r.restoreArt;if(layers.some(l=>l.on&&intersect(l.box,t.box)))return error(Error('请先取消相交图层。'));
+ t.on=true;Object.assign(r,r.savedBox);delete r.restoreArt;delete r.savedBox
+ }if(r.manual){rows.splice(selected,1);rows.forEach((z,i)=>{z.id=i;z.original.id=i});select(rows.length?0:-1);return}else Object.assign(r,r.original,{patch:r.patch,changed:false});select(selected)};
 $('keep').onchange=$('only').onchange=()=>{setDrawing(false);select(selected)};$('search').oninput=list;
 $('pending').onclick=()=>{pending=true;list()};$('all').onclick=()=>{pending=false;list()};
 function setZoom(b){page.style.width=b?'200%':'100%';$('bigger').textContent=b?'适应宽度':'放大 2 倍';page.style.touchAction=b?'pan-x pan-y':'none'}
 $('bigger').onclick=()=>{setZoom(page.style.width!=='200%');display()};
-function setDrawing(b){drawing=b;for(let [k,v] of [['draw','text'],['addPhoto','photo'],['addIcon','icon'],['protect','doc'],['subjectBtn','subject']])$(k).classList.toggle('on',b&&tool===v);page.style.cursor=b?'crosshair':'pointer';page.style.touchAction=b?'none':'pan-x pan-y';$('guide').textContent=b&&tool==='subject'?'拖框圈住一个主体，四周留出空白。框内文字将跟随图片移动。':b&&tool!=='text'?'拖出完整的'+kindName[tool]+'边界，避开其他文字和图层。':b?'按住拖动，框住一行字。选区内会用周围底色填充，请避开照片和边线。':'点击文字直接改。漏识别时选「补框」。预览与实际字体可能略有差异。'}
+function setDrawing(b){drawing=b;for(let [k,v] of [['draw','text'],['addArt','art'],['addPhoto','photo'],['addIcon','icon'],['protect','doc'],['subjectBtn','subject']])$(k).classList.toggle('on',b&&tool===v);page.style.cursor=b?'crosshair':'pointer';page.style.touchAction=b?'none':'pan-x pan-y';$('guide').textContent=b&&tool==='subject'?'拖框圈住一个主体，四周留出空白。框内文字将跟随图片移动。':b&&tool!=='text'?'拖出完整的'+kindName[tool]+'边界，避开其他文字和图层。':b?'按住拖动，框住一行字。选区内会用周围底色填充，请避开照片和边线。':'点击文字直接改。漏识别时选「补框」。预览与实际字体可能略有差异。'}
 
 for(let v of ['edit','clean','orig'])$(v+'View').onclick=()=>{mode=v;setDrawing(false);display()};
 function pos(e){let b=page.getBoundingClientRect();return [Math.round(Math.max(0,Math.min(page.width,(e.clientX-b.left)*page.width/b.width))),Math.round(Math.max(0,Math.min(page.height,(e.clientY-b.top)*page.height/b.height)))]}
@@ -195,7 +210,7 @@ $('save').onclick=async()=>{
  }catch(e){error(e);$('status').textContent=''}finally{busy=false;display()}
 }
 
-const kindName={subject:'独立主体',doc:'整图保护',photo:'图片',icon:'图标',table:'表格'};
+const kindName={art:'艺术字',subject:'独立主体',doc:'整图保护',photo:'图片',icon:'图标',table:'表格'};
 function keepCell(z){return $('keep').checked&&!$('only').checked&&layers.some(l=>l.on&&l.grid?.some(row=>row.includes(z)))}
 function selectedLayers(){return $('only').checked?[]:layers.filter(l=>l.on&&(!l.grid||!$('keep').checked))}
 function owner(z){return selectedLayers().find(l=>l.kind==='table'?l.grid.some(row=>row.includes(z)):hit(l.box,midX(z),midY(z)))}
@@ -210,16 +225,18 @@ function layerList(){
   box.onmouseenter=()=>{if(mode==='edit'){display();frame(l.box,'#009a77',true)}};
   box.onmouseleave=display;
   box.onclick=()=>{
+   if(l.kind==='art'&&!l.on&&rows.some(z=>z.changed&&intersect(z.box,l.box)))return error(Error('请先点「恢复这处」。'));
    if(!l.on&&layers.some(t=>t.on&&overlap(t.box,l.box)))return error(Error('请先关掉重叠图层。'));
    if(l.manual){layers.splice(i,1);for(const old of l.restore||[])if(!layers.some(t=>t.on&&overlap(t.box,old.box)))old.on=true}else l.on=!l.on;
    $('notice').textContent='';select(selected)
   };
   list.append(box)
  });
- $('subjectBtn').disabled=$('protect').disabled=$('addPhoto').disabled=$('addIcon').disabled=$('only').checked;
+ $('addArt').disabled=$('subjectBtn').disabled=$('protect').disabled=$('addPhoto').disabled=$('addIcon').disabled=$('only').checked;
  $('cutsInfo').textContent=$('only').checked?'仅改字模式已暂停分层。':layers.length?'点击标签取消或恢复。手动框选的图层点一次即可移除。':'未找到可靠的独立图层，可手动框选图片或图标。';
 }
 function addCrop(b){
+ if(tool==='art'){try{artManual(b);setDrawing(false);select(selected)}catch(e){error(e)}return}
  if(tool==='subject')return startSubject(b);
  if(tool==='doc'){
   if(rows.some(z=>z.changed&&hit(b,midX(z),midY(z))))return error(Error('区域内有改动，请先恢复对应文字。'));
@@ -233,7 +250,7 @@ function addCrop(b){
  if(layers.length>=60)return error(Error('本页图层过多。'));
  layers.push(cut(tool,b,true));setDrawing(false);select(selected)
 }
-for(const [id,kind] of [['addPhoto','photo'],['addIcon','icon'],['protect','doc'],['subjectBtn','subject'],['draw','text']])$(id).onclick=()=>{
+for(const [id,kind] of [['addArt','art'],['addPhoto','photo'],['addIcon','icon'],['protect','doc'],['subjectBtn','subject'],['draw','text']])$(id).onclick=()=>{
  const next=!drawing||tool!==kind;tool=kind;setDrawing(next);mode='edit';display()
 };
 // Match glyph ink against the actual crop, excluding the invisible advance after punctuation.

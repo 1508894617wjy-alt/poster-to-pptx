@@ -14,7 +14,7 @@
 
 拿到 `.pptx` 后，点进标题换成自己的项目名，选中照片替换成自己的素材，双击表格填入本月的数据。下个月再改，打开同一份 PPT 就行。
 
-**[下载免费 Agent Skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)**　·　[安装教程](#agent-setup)　·　[直接用网页版](https://1508894617wjy-alt.github.io/ppt-rebuild/)　·　[下载 PPT 试改](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)　·　[English](README.en.md)
+**[下载通用 Agent 离线包](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)**　·　[豆包工作安装](#agent-setup)　·　[直接用网页版](https://1508894617wjy-alt.github.io/ppt-rebuild/)　·　[下载 PPT 试改](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)　·　[English](README.en.md)
 
 ## 一张图片，怎么变成能编辑的 PPT？
 
@@ -43,47 +43,51 @@
 
 | 想看看什么 | 文件里有什么 |
 | --- | --- |
-| [只给 PNG，直接跑自动识别](https://1508894617wjy-alt.github.io/ppt-rebuild/L7-raw.pptx) | 这次拆出 **55 个文本框、1 张 5 × 7 的原生表格和 1 个图片片段**。数字、单位和短字可能需要校对，局部装饰被当作了文字。 |
+| [只给 PNG，直接跑自动识别](https://1508894617wjy-alt.github.io/ppt-rebuild/L7-raw.pptx) | 这次拆出 **55 个文本框、1 张 5 × 7 原生表格、5 组透明艺术字和 1 个图标片段**。数字、单位和短字可能需要校对，局部装饰被当作了文字。 |
 | [加上指定区域与人工校对](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) | **38 个文本框、9 个独立图片区域、35 个原生单元格**。相机、悬架、取芯钻可以分别换。环图、柱图和折线图各自作为整张图片移动。 |
 | [查看设计时的 PPT 原稿](https://1508894617wjy-alt.github.io/ppt-rebuild/editable.pptx) | **3 张原生数据图表**可以打开数据表修改。这个文件用来制作输入图片，单独提供给想研究排版和绘图的人。 |
 
 [下载原始 PNG](source.png)　·　[查看框选和检测位置](detect.png)　·　[查看移走全部图片后的底图](auto-removed.png)　·　[实验记录](AUTO-LAYERS.md)
 
 <a id="agent-setup"></a>
-## 装一次，以后发图就能用
+## 装进豆包工作，试试「转可编辑」
 
-如果你的 Agent 支持安装本地技能、运行命令，可以把[技能包](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)交给它，直接复制下面这句话。
+**[Windows 组合包，内含豆包技能与本地模型](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)**　·　[图文步骤](https://1508894617wjy-alt.github.io/ppt-rebuild/doubao.html)　·　[已安装 v11，只更新豆包技能](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-doubao.zip)
 
-> 帮我安装附件里的 ppt-rebuild-layers 技能，检查依赖，按 SKILL.md 完成首次准备。装好后告诉我怎么调用。
+1. 解压组合包，运行 `PPT-Rebuild-Setup.exe` 并确认。使用较新的 Edge 或 Chrome。Windows 端已带识别和抠图模型，无需配置 Python、Node 或 OCR 服务。
+2. 在豆包工作电脑版的技能管理中导入包内的 `ppt-rebuild-doubao.zip`。如果只支持文件夹，选择解压后直接包含 `SKILL.md` 的目录。豆包只需要小技能包，模型留在电脑上。
+3. 新建任务选「本地电脑」，启用 PPT Rebuild。给任务提供本地图片和必要的文件、命令权限，试着说下面这句话。
 
-| 想怎么改 | 发图后可以这样说 |
-| --- | --- |
-| 快速拿到可编辑稿 | **转可编辑** |
-| 交稿前多检查一遍 | **转可编辑，最高标准。核对年份、数字和单位，告诉我哪些地方还得手动改。** |
-| 产品图以后还要换 | **转可编辑，把中间的产品单独拆出来，移开后检查底下有没有残影。** |
+> 转可编辑，最高标准。让标题能单独移动，移走后检查底图。核对数字和表格，给我 PPTX。
 
-### 手动安装
+桌面客户端和账号需要支持本地技能与命令。入口随版本而异。普通聊天、手机或云电脑不能直接调用本机程序。这是可自行导入的适配包，未在豆包商店上架。已测试 Windows 程序和技能调用命令，客户端内的导入和自动触发尚未验证。仅使用本地转换工具可离线运行，豆包本身可能需要网络。
 
-下载并解压 [ppt-rebuild-layers.zip](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)。把解压得到的 `ppt-rebuild-layers` 文件夹完整放进 Agent 的技能目录。使用 Codex 时可放在 `~/.agents/skills/`。在该文件夹打开终端，需要 Node.js 20 以上及 Edge 或 Chrome。首次准备执行
+## 把金属标题移到别处，原位置还干净吗？
 
-```sh
-npm install --ignore-scripts --no-audit --no-fund
-node scripts/convert.cjs --setup
+![金属、描边、网格、发光、投影和浅底金字的实际移除测试](art-proof.png)
+
+工具根据文字区域内的颜色变化、笔画和边缘判断是否保留字效。它从边缘估计底色，分离半透明笔画，检查背景是否连贯，再写入独立 PNG。**正文能改字，艺术字能移动、缩放和替换。** 若要修改艺术字的内容，在网页中选中它，再点「改用普通文字」，原字效会丢失。漏识别时可用「框艺术字」。
+
+- L7 这次自动分出 5 组艺术字，包括左上角的「砾光 L7」。分隔线和小号英文仍留在底图。[取走五组后的 WPS 实图](art-removed.png) · [下载新版自动稿](https://1508894617wjy-alt.github.io/ppt-rebuild/L7-raw.pptx)。
+- 7 张独立制作的字效测试图都留有未加字的背景。把生成的 PPT 中艺术字删除后，用 WPS 导出，标题区单个颜色通道的最大差值为 2（满量程 255）。另测普通标题输出为文本框，照片遮挡样例保留在底图。[测试方法与限制](ART-TESTS.md)。
+- 底色不可靠时，优先保留原图。不能从单张截图确定被字遮住的照片细节。小号字、书法与重叠阴影仍须核对。旧版精修案例单独保留，展示了手动主体分层。
+
+## 其他本地 Agent
+
+下载 [通用离线技能包](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)，将完整的 `ppt-rebuild-layers` 目录安装到 Agent 的技能目录。Windows 在技能目录中运行下面的命令，程序会先校验组件。
+
+```powershell
+.\PPT-Rebuild.exe --check
+.\PPT-Rebuild.exe "原图.png" "交付.pptx" --highest
 ```
 
-第二条命令从本站下载缺少的模型与运行库，并核对 SHA-256。重新加载技能后，附上图片，发一句 **「转可编辑」**。如果 Agent 没有自动选中这个技能，直接输入 `用 $ppt-rebuild-layers 转可编辑`。
+双击这个免安装版的 `PPT-Rebuild.exe` 可直接打开本机网页。保持命令窗口开启，关闭窗口即可退出。首次取得压缩包后，无需再连接模型下载站。
 
-<details>
-<summary>展开查看命令行调用和输出文件</summary>
+<details><summary>展开查看最高标准与补框参数</summary>
 
+普通转换可省略 `--highest`。最高标准额外输出清理底图、有识别结果时输出移走艺术字的对照图和各透明 PNG。清单的 `shapeName` 对应 PPT 对象名称，`regionIds` 对应识别条目。用 `--art 左,上,宽,高` 补艺术字，`--box 左,上,宽,高` 指定主体，可重复传入。坐标以原图像素为准。保持独立的新文件名。WPS 复核脚本为 `scripts/verify-wps.ps1`，实机验收需要相应办公软件。清单含原始文字，请谨慎分享。
 
-```sh
-node scripts/convert.cjs "原图.png" "海报.pptx" --highest
-# 需要独立抠图时，按原图的左、上、宽、高替换坐标。可重复传入 --box
-node scripts/convert.cjs "原图.png" "分层.pptx" --highest --box 548,101,458,238
-```
-
-转换阶段只使用本机回环服务和浏览器。输出 PPTX 与含有识别文字的 JSON 清单。最高标准额外生成底图和指定主体的透明 PNG 供 Agent 核查，实机渲染需要本机有相应办公软件。请妥善保管所有输出。
+macOS / Linux 备用入口需要 Node.js 20+、Playwright 和 Chrome / Chromium。首次可执行 `npm install --ignore-scripts --no-audit --no-fund` 安装依赖，然后运行 `node scripts/convert.cjs input.png output.pptx --highest`。此次主要测试 Windows。
 
 </details>
 
@@ -119,7 +123,7 @@ node scripts/convert.cjs "原图.png" "分层.pptx" --highest --box 548,101,458,
 
 ## 桌面与离线使用
 
-**Windows 离线版**　解压 [Windows 安装包](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)，双击 `PPT-Rebuild-Setup.exe` 并确认，创建桌面快捷方式。无需管理员权限，已含模型和示例，默认浏览器请用新版 Edge 或 Chrome。程序只监听本机回环地址。右键托盘图标退出，90 分钟无资源请求后服务自动停止，重新双击快捷方式即可。也可将程序改名为 `PPTRebuild.exe` 直接运行。卸载时先退出，再删除桌面快捷方式和 `%LOCALAPPDATA%\PPTRebuild\10`。安装包未做代码签名，可对照 [SHA-256 校验清单](SHA256SUMS.txt) 核验，或直接使用网页。
+**Windows 离线版**　解压 [Windows 安装包](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)，双击 `PPT-Rebuild-Setup.exe` 并确认，创建桌面快捷方式。无需管理员权限，已含模型和示例，默认浏览器请用新版 Edge 或 Chrome。程序只监听本机回环地址。右键托盘图标退出，90 分钟无资源请求后服务自动停止，重新双击快捷方式即可。也可将程序改名为 `PPTRebuild.exe` 直接运行。卸载时先退出，再删除桌面快捷方式和 `%LOCALAPPDATA%\PPTRebuild\11`。安装包未做代码签名，可对照 [SHA-256 校验清单](SHA256SUMS.txt) 核验，或直接使用网页。
 
 **浏览器离线使用**　用新版桌面 Edge 或 Chrome 打开网页，点「准备离线使用」。看到准备完成后，可通过「安装到电脑」或浏览器菜单把网页装成应用。缓存约 24 MB，包含转换工具、OCR 和示例。精修案例、项目说明及技能包下载需要联网。清理网站数据或升级后请重新准备。
 

@@ -16,6 +16,8 @@ async function offline(action){
 if(location.hostname==='127.0.0.1'){
  setup.parentElement.hidden=true;
  document.querySelector('a[href="example.html"]')?.remove();
+ document.querySelector('a[href="auto-layers.html"]')?.remove();
+ const note=document.querySelector('#start .desc');if(note)note.textContent='离线版 · 识别与抠图模型已内置。艺术字可独立移动，复杂背景请检查底图。';
 }else if('serviceWorker' in navigator&&window.isSecureContext){
  navigator.serviceWorker.register('./sw.js').then(async()=>{
    setup.hidden=false;

@@ -7,8 +7,8 @@ PPT Rebuild · by 冰冰瓜瓜猫　｜　[English](AUTO-LAYERS.en.md)
 ## 三份 PPTX 的区别
 
 1. [设计原稿](https://1508894617wjy-alt.github.io/ppt-rebuild/editable.pptx)用 WPS 演示 12 导出 [1920 × 1080 PNG](source.png)。原稿自带三张有数据源的原生图表。图片识别阶段只接收 PNG。
-2. [自动初稿](https://1508894617wjy-alt.github.io/ppt-rebuild/L7-raw.pptx)在 Node 中使用本项目 PP-OCRv4 模型、识别和分层逻辑、PPTX 导出器，配合本地 Canvas 和 ONNX Runtime Web 运行。记录 118 个候选框、55 个文字对象、一个图片片段和一张 5 × 7 原生表格。候选内有误识别和装饰线，浏览器字体和像素处理差异会影响结果。
-3. [精修拆解稿](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)从同一批识别结果继续处理。剔除误检，补充 9 个区域，校对标题、数字、标点，修正表格字形和对齐。最终有 **38 个文本框、9 个独立图片区、1 张原生表格和 1 张底图**。图中引线跟随整车一起移动，图表为图片，部分装饰、小字和单位保留在底图中，移走后可见填色差异。
+2. [v11 自动稿](L7-raw.pptx)只输入 PNG，用 Windows 离线版运行最高标准。118 个候选框，55 个文本框、1 个图标片段、5 组独立透明艺术字、1 张 5 × 7 原生表格。[WPS 移除艺术字截图](art-removed.png) · [测试记录](ART-TESTS.md)。部分识别结果仍需校对。
+3. [精修拆解稿](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)为此前保留的手动示范。剔除误检，补充 9 个区域，校对标题、数字、标点，修正表格字形和对齐。最终有 **38 个文本框、9 个独立图片区、1 张原生表格和 1 张底图**。图中引线跟随整车一起移动，图表为图片，部分装饰、小字和单位保留在底图中，移走后可见填色差异。
 
 [浏览分层](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html)　·　[识别框与指导区域](detect.png)　·　[互换相机与取芯钻](auto-move.png)　·　[移除九个图片区域](auto-removed.png)　·　[残留底图](auto-background.png)
 
