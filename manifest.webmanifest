@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "PPT Rebuild · 图片转可编辑 PPT",
+  "name": "PPT Rebuild · by 冰冰瓜瓜猫",
   "short_name": "PPT Rebuild",
   "lang": "zh-CN",
   "display": "standalone",
@@ -19,5 +19,6 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "description": "把图片版 PPT 模板、截图和 AI 生成的页面重建为可编辑的 PPTX。在 WPS 或 PowerPoint 里改字、换图、改表格。"
 }

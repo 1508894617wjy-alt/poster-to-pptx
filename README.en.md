@@ -1,16 +1,33 @@
 # PPT Rebuild · by 冰冰瓜瓜猫
 
-## Give your agent a screenshot. Say “Make it editable.”
+## Ever opened a PowerPoint template and found you couldn’t change a single word?
 
-**Lost the source deck? Start the next revision from the last image you still have.**
+You finally find a layout you love. You click the title to type your own, and **the entire slide moves**. The file ends in `.pptx`, but the page is one flat image. Reusing the template means rebuilding it by hand.
 
-A client sends one PNG and asks for two changes. Update the June figure from 360 to 384 and swap the second photo. Keep the layout.
+Or you make a slide with **GPT or Doubao**. The design looks great, except for one date. WPS and PowerPoint cannot put a cursor inside the picture. You ask the AI to redraw it. The date is right this time, but another label has changed. A few rounds later, you’re running low on image credits.
 
-> **You**　📎 poster.png　Make it editable.
+**PPT Rebuild lets you save image credits for design and make revisions in PowerPoint.**
 
-With the skill installed, your agent can run a local converter that recognizes text, separates candidate images and rebuilds regular tables. Open the resulting **.pptx** in WPS or PowerPoint, click into a title, move a photo or edit a table cell. Keep the deck for the next round of changes.
+Install the skill, attach a template screenshot or an AI-generated slide, and tell your agent **“Make it editable”** or **“转可编辑”**.
 
-**[Download the free Agent Skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)** · [Install it](#agent-setup) · [Try the sample PPTX](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) · [简体中文](README.md)
+> 📎 Quarterly report.png　　Make it editable.
+
+Open the resulting `.pptx`, type your own title, swap a photo and update the numbers in a table. Next month, reopen the same deck.
+
+**[Download the free Agent Skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)** · [Install it](#agent-setup) · [Use the web app](https://1508894617wjy-alt.github.io/ppt-rebuild/) · [Try the PPTX](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) · [简体中文](README.md)
+
+## How does a picture become an editable slide?
+
+Look at **360** in the example below. You know it belongs to the June column and the volume row. A PNG only stores pixels. To put the cursor in the right cell, the converter needs to recover **the relationship between the number, its row and its column**.
+
+| Stage | What PPT Rebuild does | What you can edit |
+| --- | --- | --- |
+| **Text detection and glyph matching** | PP-OCRv4 locates and reads text. For clear regions, the converter compares trial renderings of fonts and weights and estimates size, color and placement. | Type a new heading in the rebuilt text box. |
+| **Layout and table reconstruction** | Repeated text centers, row spacing and rules reveal the grid. Recognized values go into native PowerPoint table cells. | Change June’s 360 to 384 while the other months stay in place. |
+| **Foreground separation and background repair** | The converter locates candidate photos and icons. For precise cutouts, U²-NetP estimates the foreground inside a specified region. Nearby pixels help fill the gap. | Move or replace a separate picture and inspect the area behind it. |
+| **PPTX assembly** | Office Open XML stores the position, size and stacking order of text boxes, images and tables in a standard `.pptx`. | Reopen the file in WPS or PowerPoint and hand it to a colleague for another edit. |
+
+**The local conversion pipeline uses no image generation credits.** A hosted agent may have its own usage limits and attachment policies.
 
 ## How much can one image hold?
 

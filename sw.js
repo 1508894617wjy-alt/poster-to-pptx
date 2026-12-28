@@ -20,7 +20,19 @@ self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||!urls.includes(path))return;
  e.respondWith((async()=>{
    const hit=await (await caches.open(cacheName)).match(path);
-   if(hit)return hit;
+   if(hit){
+     // Revalidate branding on existing offline installs without redownloading the models.
+     if(path.endsWith('/index.html')||path.endsWith('/manifest.webmanifest')){
+       try{
+         const updated=await fetch(new Request(path,{cache:'no-cache'}));
+         if(updated.ok&&updated.type==='basic'){
+           await (await caches.open(cacheName)).put(path,updated.clone());
+           return updated;
+         }
+       }catch{}
+     }
+     return hit;
+   }
    return fetch(e.request)
  })())
 });
