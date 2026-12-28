@@ -18,34 +18,37 @@ Open the resulting `.pptx`, type your own title, swap a photo and update the num
 
 ## How does a picture become an editable slide?
 
-Look at **360** in the example below. You know it belongs to the June column and the volume row. A PNG only stores pixels. To put the cursor in the right cell, the converter needs to recover **the relationship between the number, its row and its column**.
+Look at **56** in the orange cell. It means 56 minutes in sector F. A PNG stores pixels. To make that cell editable, the converter has to recover the number, its row and its column.
 
 | Stage | What PPT Rebuild does | What you can edit |
 | --- | --- | --- |
 | **Text detection and glyph matching** | PP-OCRv4 locates and reads text. For clear regions, the converter compares trial renderings of fonts and weights and estimates size, color and placement. | Type a new heading in the rebuilt text box. |
-| **Layout and table reconstruction** | Repeated text centers, row spacing and rules reveal the grid. Recognized values go into native PowerPoint table cells. | Change June’s 360 to 384 while the other months stay in place. |
+| **Layout and table reconstruction** | Repeated text centers, row spacing and rules reveal the grid. Recognized values go into native PowerPoint table cells. | Change the time in sector F from 56 to 59. The other 34 cells keep their values. |
 | **Foreground separation and background repair** | The converter locates candidate photos and icons. For precise cutouts, U²-NetP estimates the foreground inside a specified region. Nearby pixels help fill the gap. | Move or replace a separate picture and inspect the area behind it. |
 | **PPTX assembly** | Office Open XML stores the position, size and stacking order of text boxes, images and tables in a standard `.pptx`. | Reopen the file in WPS or PowerPoint and hand it to a colleague for another edit. |
 
 **The local conversion pipeline uses no image generation credits.** A hosted agent may have its own usage limits and attachment policies.
 
-## How much can one image hold?
+## One slide, six sectors and 35 editable cells
 
-**36 text boxes · 9 separate image layers · 1 native PowerPoint table**
+**L7 lunar rover** is an original fictional competition project. The concept illustrations are AI-generated and all figures are simulated.
 
-These counts come from a single demo poster processed by our experimental agent without hand-drawn boxes. Click the left image to toggle layers or the right image to inspect the background.
+[![L7 competition slide](source.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html#en)
 
-| Opened in WPS | Separate images removed |
-| :---: | :---: |
-| [![Rebuilt poster in WPS](auto-final.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html) | [![Remaining background, text and table](auto-removed.png)](auto-removed.png) |
+Try changing the orange **56** to **59**, replacing the heading and removing the camera. Open the [interactive comparison](https://1508894617wjy-alt.github.io/ppt-rebuild/example.html) or [toggle the nine image regions](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html#en).
 
-**Start in the bottom-right corner.** [Download the deck](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) and change June’s 360 to 384. The table has four rows and seven columns. Manually update the daily average from 15 to 16, save the file and reopen it. Then edit it again.
+[![Three edits in WPS](proof.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/example.html)
 
-[Toggle layers](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html) · [Original image](source.png) · [Moved layer](auto-move.png) · [Experiment notes](AUTO-LAYERS.en.md)
+| Download | What you get |
+| --- | --- |
+| [Automatic result](https://1508894617wjy-alt.github.io/ppt-rebuild/L7-raw.pptx) | The project processed the PNG into 55 text boxes, one image fragment and a 5 × 7 native table. Some decorative marks were misread. |
+| [Reviewed reconstruction](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) | Guidance and proofreading produced 38 text boxes, 9 picture regions and a 35-cell table. Each chart moves as a whole picture. |
+| [Authoring file](https://1508894617wjy-alt.github.io/ppt-rebuild/editable.pptx) | The design used to create the PNG, including three native charts with editable data. |
 
-> **What ships today?** The public skill can start conversion from a short request. Precise cutouts require your agent to specify object regions and may need your input. The box-free demo is a precomputed experiment. Some of the nine layers are fragments. The top-right illustration leaves traces, and the 3D bars do not update with the numbers.
+[Input PNG](source.png) · [Detected regions](detect.png) · [Removal test](auto-removed.png) · [Test notes](AUTO-LAYERS.en.md)
 
 <a id="agent-setup"></a>
+
 ## Install once, then send an image
 
 If your agent can install local skills and run commands, attach the [skill ZIP](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip) and ask it to install `ppt-rebuild-layers`, check dependencies and follow the initial setup in `SKILL.md`.
@@ -87,15 +90,7 @@ The converter runs locally without a separate OCR API key. If you use a hosted a
 
 ## Try a real edit
 
-Click **试用示例** (Try sample). In the lower-right table, change the June total from 360 to 384. Leave the number of days at 24 and manually update the daily average from 15 to 16. Export the slide and click into the table to check the cells.
-
-| Goal | Control | Output |
-| --- | --- | --- |
-| Edit text and move objects | Default | Text boxes, individual images, supported native tables and a background |
-| Keep the design of a complex table | 保留表格原貌 | Text boxes only for edited cells. Other pictures and text remain eligible for extraction |
-| Change a few words | 仅转换我改过的地方 | Only changed text is separated. Picture and table extraction is paused |
-
-Use **框图片** or **框图标** to draw simple rectangular regions. Blue boxes indicate editable text. Orange regions initially stay in the original image. Check dates, units, numbers and any text on an irregular background.
+Click **试用示例** (Try sample). In the bottom-center table, click **56** in the last row of sector F and enter **59**. Export the deck and check that you can still edit the cell in WPS or PowerPoint.
 
 ## Choose how to run it
 
@@ -124,21 +119,7 @@ We also exported one selected subject from each of seven real posters, including
 
 ## Worked example and reproducible edit
 
-An earlier automatic run in Edge produced 36 text boxes, four photos, two icons and one native 4 × 7 table on the sample poster. The following sample received additional manual proofreading, background repair and alignment.
-
-[Interactive comparison](https://1508894617wjy-alt.github.io/ppt-rebuild/example.html) · [Download sample PPTX](https://github.com/1508894617wjy-alt/ppt-rebuild/raw/refs/heads/main/editable.pptx) · [Original](source.png) · [Candidate regions](detect.png) · [Rebuilt slide](rebuilt.png) · [Edit script](verify.py)
-
-![Detail comparison of the worked example](proof.png)
-
-| Original | Edited slide after reopening in WPS |
-| --- | --- |
-| [![Original poster](source.png)](source.png) | [![Edited slide with a photo removed](edited.png)](edited.png) |
-
-The finished sample contains 34 text-bearing shapes outside the table. Open a copy, change the two June numbers, replace “运行重点” with “巡检要点” at bottom left, and delete the first drainage photo under “典型场景”. Save, close and reopen. The blank photo area is intentional. The calligraphic title, metallic frames and 3D bars remain graphics. Chart labels can be edited but bar heights do not recalculate.
-
-To reproduce these edits in a fresh checkout with Python 3.9+ and its standard library, run `python verify.py`. The script checks native objects and creates `edit-test.pptx`, refusing to overwrite it. It targets only the worked example.
-
-For this example, prior 1920 × 1080 exports of both the rebuilt and edited files matched pixel for pixel before and after a save and reopen within WPS Presentation 12 and separately within PowerPoint 16. Rendering can vary across applications and devices. The new cutout tests above were rendered in WPS only.
+Run `python verify.py` in a fresh checkout using Python 3.9 or later. It checks the reviewed reconstruction, changes the top-left section title, removes the camera and sets the last time entry to 59 minutes. It then reopens `edit-test.pptx` to verify the changes. It refuses to overwrite an existing output. Removing a picture does not sanitize the file.
 
 ## Feedback
 

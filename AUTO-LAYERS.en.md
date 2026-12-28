@@ -1,29 +1,15 @@
-# PPT Rebuild · by 冰冰瓜瓜猫 · Automatic layer extraction preview
+# L7 · Rebuilding a competition slide
 
-[简体中文](AUTO-LAYERS.md) · [Editable sample](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) · [Source](source.png) · [Largest layer moved](auto-move.png) · [Extracted images removed](auto-removed.png)
+PPT Rebuild · by 冰冰瓜瓜猫　|　[中文](AUTO-LAYERS.md)
 
-We gave the experimental agent one [existing demo poster](https://github.com/1508894617wjy-alt/ppt-rebuild/blob/main/source.png) without drawing boxes. It exported **36 text boxes, 9 independent image layers and 1 native table**. This preview contains the results of a local experiment. The web app and the previous skill still use their existing controls.
+A fictional lunar rover, AI-generated engineering artwork and simulated mission data. The six sectors total 2,400 m. The rover completes 174 of 180 samples. Energy use falls from 500 to 382 Wh in this illustration.
 
-[![Original layout in WPS](auto-final.png)](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)
+1. [Authoring file](https://1508894617wjy-alt.github.io/ppt-rebuild/editable.pptx) contains the original three native charts. WPS Presentation 12 rendered it to [a single PNG](source.png).
+2. [Automatic pass](https://1508894617wjy-alt.github.io/ppt-rebuild/L7-raw.pptx) received the PNG alone. This run used the project’s PP-OCRv4 models, recognition, layout and export routines in Node with a local canvas and ONNX Runtime Web. It identified 118 candidate regions, produced 55 text boxes, one partial picture and a 5 × 7 native table. Some decorations were mistaken for text. Browser results can vary.
+3. [Reviewed result](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) uses the same detections with guided regions, corrected text and adjusted typography. It contains 38 text boxes, nine picture regions, a native table and a background. Callouts stay with the rover. Charts move as pictures. Some labels stay on the base and fills can differ.
 
-## Try an edit
+[Toggle pictures](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html#en) · [Swap camera and drill](auto-move.png) · [Remove pictures](auto-removed.png) · [Remaining background](auto-background.png)
 
-1. Open a copy of the PPTX. In the June column at the bottom right, change 360 to 384. Manually update the daily average from 15 to 16.
-2. Move the second photo in the middle column to the left. Check the adjacent text and the old photo location.
-3. [Inspect the slide with extracted images removed](auto-removed.png). Look for artifacts under the top photo and in the upper right diagram. The table is editable. The 3D bar chart is still an image. The nine layers include fragments of larger objects.
+Run `python verify.py` to create a modified copy. The WPS detail comparison shows a heading change, a removed camera and a time change from 56 to 59 minutes.
 
-Open the [interactive demo](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.html#en) to toggle layers. The WPS images are actual renders. The interactive layer view keeps the source lettering to show cutout edges. The demo requires no model installation and contains no conversion engine.
-
-## Validation
-
-The example above was used in development. A separate set of four real posters yielded 93 text boxes, 21 image layers and one native table. Without clean reference backgrounds, these counts cannot measure residual artifacts. One near-duplicate was used for regression only.
-
-Three additional synthetic posters contained 12 reference objects. Greedy one-to-one matching by descending intersection over union (IoU) found 7 objects at IoU ≥ 0.50. Five passed every strict check. Two pages had misses despite no warnings. This small sample cannot predict performance on arbitrary posters.
-
-Strict criteria require IoU ≥ 0.85, precision and recall ≥ 90%, background mean absolute error within the object ≤ 10, and visible residue ≤ 5%. Page-level thresholds are ≤ 2% spill and ≤ 3 mean absolute recomposition error. Color errors use the 0–255 scale.
-
-## How the preview was made
-
-RT-DETR and foreground detection proposed regions. SAM 2.1, IS-Net and MODNet supplied mask candidates. ViTMatte refined boundaries. Background repair used simple fills and LaMa, with a wider retry for risky regions. A local RTX 4070 Laptop GPU ran DirectML inference with some CPU work. LaMa ran on the CPU. WPS rendered copies of the slide in place, with the largest image moved, and with all extracted images removed.
-
-[Back to the project](README.en.md) · [Earlier box-guided benchmark](BENCHMARK.md)
+![WPS comparison](proof.png)

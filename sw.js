@@ -4,6 +4,12 @@ const urls=files.map(n=>new URL(n,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k);
+ const st=await caches.open(cacheName);
+ await Promise.all(['source.png','pptx.js','index.html'].map(async n=>{
+  const path=new URL(n,self.registration.scope).href;
+  if(!await st.match(path))return;
+  try{const res=await fetch(new Request(path,{cache:'reload'}));if(res.ok)await st.put(path,res)}catch{}
+ }));
  await self.clients.claim()
 })()));
 self.addEventListener('message',e=>e.waitUntil((async()=>{
