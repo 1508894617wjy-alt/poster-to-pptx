@@ -1,5 +1,17 @@
 # PPT Rebuild · by 冰冰瓜瓜猫
 
+## [下载 Agent Skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)　装进 Agent，说一句「转可编辑」
+
+把模板截图或 AI 生成的页面发给 Agent。打开生成的 `.pptx`，就能在 WPS 或 PowerPoint 里改正文、逐格填数据，单独移动保留了原有字效的艺术字。
+
+**[通用 Agent 安装步骤](#local-agent)**　·　**[豆包工作安装步骤](#agent-setup)**
+
+### [打开国内网页版 →](https://www.modelscope.cn/studios/wjy1508894617/ppt-rebuild?mode=full)
+
+无需安装。点 **「试用示例」**，把 F 区用时从 **56** 改成 **59**，下载后在 PPT 里继续编辑。图片由本机浏览器处理，首次识别需加载约 17.4 MB。
+
+[原网页版（GitHub Pages）](https://1508894617wjy-alt.github.io/ppt-rebuild/)　·　[Windows 离线版](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)　·　[下载 PPT 试改](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)　·　[English](README.en.md)
+
 ## 你是不是也遇到过这种情况？
 
 **好不容易找到一套喜欢的 PPT 模板，想把标题换成自己的。可鼠标点到哪儿，选中的都是整张图。** 文件明明是 `.pptx`，却连一个字都改不了。想套用这套版式，还得自己照着重做一遍。
@@ -7,14 +19,6 @@
 **用 GPT 或豆包生成了一张满意的 PPT 页面，偏偏有个日期写错了。** 放进 WPS 或 PowerPoint，光标怎么也点不进去。让 AI 再画一遍，日期改对了，旁边的字又变了。来回几轮，生图额度倒是快用完了。
 
 **PPT Rebuild 就是为了解决这两个问题。把生图额度留给创意，把改稿留在 PPT 里。**
-
-把 Skill 装进 Agent，发一张模板截图或 AI 生成的页面，说一句 **「转可编辑」**。
-
-> 📎 季度汇报.png　　转可编辑
-
-拿到 `.pptx` 后，点进标题换成自己的项目名，选中照片替换成自己的素材，双击表格填入本月的数据。下个月再改，打开同一份 PPT 就行。
-
-**[下载通用 Agent 离线包](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)**　·　[豆包工作安装](#agent-setup)　·　[直接用网页版](https://1508894617wjy-alt.github.io/ppt-rebuild/)　·　[下载 PPT 试改](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx)　·　[English](README.en.md)
 
 ## 一张图片，怎么变成能编辑的 PPT？
 
@@ -72,9 +76,10 @@
 - 7 张独立制作的字效测试图都留有未加字的背景。把生成的 PPT 中艺术字删除后，用 WPS 导出，标题区单个颜色通道的最大差值为 2（满量程 255）。另测普通标题输出为文本框，照片遮挡样例保留在底图。[测试方法与限制](ART-TESTS.md)。
 - 底色不可靠时，优先保留原图。不能从单张截图确定被字遮住的照片细节。小号字、书法与重叠阴影仍须核对。旧版精修案例单独保留，展示了手动主体分层。
 
-## 其他本地 Agent
+<a id="local-agent"></a>
+## 安装到其他本地 Agent
 
-下载 [通用离线技能包](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)，将完整的 `ppt-rebuild-layers` 目录安装到 Agent 的技能目录。Windows 在技能目录中运行下面的命令，程序会先校验组件。
+下载并解压 [通用离线技能包](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)，将完整的 `ppt-rebuild-layers` 目录安装到 Agent 的技能目录。Windows 在技能目录中运行下面的命令，程序会先校验组件。
 
 ```powershell
 .\PPT-Rebuild.exe --check
@@ -93,7 +98,7 @@ macOS / Linux 备用入口需要 Node.js 20+、Playwright 和 Chrome / Chromium�
 
 ## 也可以直接用网页或 Windows 版
 
-[打开在线工具](https://1508894617wjy-alt.github.io/ppt-rebuild/)　·　[下载 Windows 离线版](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)　·　[查看测试和失败案例](BENCHMARK.md)
+**[国内网页版（魔搭）](https://www.modelscope.cn/studios/wjy1508894617/ppt-rebuild?mode=full)**　·　[原网页版（GitHub Pages）](https://1508894617wjy-alt.github.io/ppt-rebuild/)　·　[下载 Windows 离线版](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)　·　[查看测试和失败案例](BENCHMARK.md)
 
 网页和本地转换工具在本机完成识别与导出，无需额外的 OCR API 密钥。使用云端 Agent 时，请先确认它如何处理你上传的图片。
 
@@ -108,7 +113,7 @@ macOS / Linux 备用入口需要 Node.js 20+、Playwright 和 Chrome / Chromium�
 
 ## 第一次用，试试把 56 改成 59
 
-1. 点 **试用示例**。首次识别加载约 17 MB 的运行库和模型。也可以拖入 PNG、JPG、WebP，或粘贴截图。
+1. 打开[国内网页版](https://www.modelscope.cn/studios/wjy1508894617/ppt-rebuild?mode=full)，点 **试用示例**。首次识别加载约 17.4 MB 的运行库和模型。也可以拖入 PNG、JPG、WebP，或粘贴截图。
 2. 找到下方「分区巡测记录」右下角的 **56**，改为 **59**。表格没有公式联动。只想改一个数时，可勾选「仅转换我改过的地方」。
 3. 点 **检查底图** 核对分层。需要单独换相机时，先取消误切的区域，再选「框图片」框选相机。
 4. 下载 PPTX，在 WPS 或 PowerPoint 中点进单元格继续改字，或者移动、缩放、替换图片。
@@ -125,7 +130,7 @@ macOS / Linux 备用入口需要 Node.js 20+、Playwright 和 Chrome / Chromium�
 
 **Windows 离线版**　解压 [Windows 安装包](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip)，双击 `PPT-Rebuild-Setup.exe` 并确认，创建桌面快捷方式。无需管理员权限，已含模型和示例，默认浏览器请用新版 Edge 或 Chrome。程序只监听本机回环地址。右键托盘图标退出，90 分钟无资源请求后服务自动停止，重新双击快捷方式即可。也可将程序改名为 `PPTRebuild.exe` 直接运行。卸载时先退出，再删除桌面快捷方式和 `%LOCALAPPDATA%\PPTRebuild\11`。安装包未做代码签名，可对照 [SHA-256 校验清单](SHA256SUMS.txt) 核验，或直接使用网页。
 
-**浏览器离线使用**　用新版桌面 Edge 或 Chrome 打开网页，点「准备离线使用」。看到准备完成后，可通过「安装到电脑」或浏览器菜单把网页装成应用。缓存约 24 MB，包含转换工具、OCR 和示例。精修案例、项目说明及技能包下载需要联网。清理网站数据或升级后请重新准备。
+**浏览器离线使用**　用新版桌面 Edge 或 Chrome 打开[原网页版（GitHub Pages）](https://1508894617wjy-alt.github.io/ppt-rebuild/)，点「准备离线使用」。看到准备完成后，可通过「安装到电脑」或浏览器菜单把网页装成应用。缓存约 24 MB，包含转换工具、OCR 和示例。精修案例、项目说明及技能包下载需要联网。清理网站数据或升级后请重新准备。
 
 ## 能自动处理到哪一步
 

@@ -1,5 +1,17 @@
 # PPT Rebuild · by 冰冰瓜瓜猫
 
+## [Download the Agent Skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip) and say “Make it editable”
+
+Install the skill in your agent, attach a template screenshot or an AI-generated slide, and ask **“Make it editable”** or **“转可编辑”**. Open the resulting `.pptx` in PowerPoint or WPS to edit text, change individual table cells and move preserved lettering as a separate image.
+
+**[Local agent setup](#local-agent)** · **[Doubao Work setup](#agent-setup)**
+
+### [Open the web app for mainland China →](https://www.modelscope.cn/studios/wjy1508894617/ppt-rebuild?mode=full)
+
+No installation needed. Click **试用示例** (Try sample), change the time for sector F from **56** to **59**, and download the PPTX. Images are processed in your browser. The first OCR run loads about 17.4 MB of resources.
+
+[Original web app (GitHub Pages)](https://1508894617wjy-alt.github.io/ppt-rebuild/) · [Windows offline edition](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip) · [Try the PPTX](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) · [简体中文](README.md)
+
 ## Ever opened a PowerPoint template and found you couldn’t change a single word?
 
 You finally find a layout you love. You click the title to type your own, and **the entire slide moves**. The file ends in `.pptx`, but the page is one flat image. Reusing the template means rebuilding it by hand.
@@ -7,14 +19,6 @@ You finally find a layout you love. You click the title to type your own, and **
 Or you make a slide with **GPT or Doubao**. The design looks great, except for one date. WPS and PowerPoint cannot put a cursor inside the picture. You ask the AI to redraw it. The date is right this time, but another label has changed. A few rounds later, you’re running low on image credits.
 
 **PPT Rebuild lets you save image credits for design and make revisions in PowerPoint.**
-
-Install the skill, attach a template screenshot or an AI-generated slide, and tell your agent **“Make it editable”** or **“转可编辑”**.
-
-> 📎 Quarterly report.png　　Make it editable.
-
-Open the resulting `.pptx`, type your own title, swap a photo and update the numbers in a table. Next month, reopen the same deck.
-
-**[Download the free Agent Skill](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip)** · [Install it](#agent-setup) · [Use the web app](https://1508894617wjy-alt.github.io/ppt-rebuild/) · [Try the PPTX](https://1508894617wjy-alt.github.io/ppt-rebuild/auto-layers.pptx) · [简体中文](README.md)
 
 ## How does a picture become an editable slide?
 
@@ -55,7 +59,9 @@ Try changing the orange **56** to **59**, replacing the heading and removing the
 
 For Doubao Work on Windows, install v11, import the included small `ppt-rebuild-doubao.zip` into the desktop client's skill manager and select the local computer. Local file access and command execution are required. Desktop import and triggering have not been verified inside Doubao. This is a self-import package. Ordinary chat, mobile and cloud tasks cannot launch a program on your PC.
 
-For other agents, extract the full skill directory. Run `.\PPT-Rebuild.exe --check` then `.\PPT-Rebuild.exe input.png output.pptx --highest` in the folder. A current Edge or Chrome is required. Models are included. Double-click the portable executable for the local web UI. The optional macOS/Linux entry point needs Node.js 20+, Playwright, Chrome or Chromium and `node scripts/convert.cjs input.png output.pptx --highest`. It has not been tested on those systems.
+<a id="local-agent"></a>
+
+For other agents, extract the [full skill package](https://1508894617wjy-alt.github.io/ppt-rebuild/ppt-rebuild-layers.zip) and install the entire `ppt-rebuild-layers` folder in your agent’s skills directory. Run `.\PPT-Rebuild.exe --check` then `.\PPT-Rebuild.exe input.png output.pptx --highest` in the folder. A current Edge or Chrome is required. Models are included. Double-click the portable executable for the local web UI. The optional macOS/Linux entry point needs Node.js 20+, Playwright, Chrome or Chromium and `node scripts/convert.cjs input.png output.pptx --highest`. It has not been tested on those systems.
 
 ## Move styled lettering and inspect the background
 
@@ -65,7 +71,7 @@ The new automatic sample contains five independently movable transparent letteri
 
 ## Prefer the web or Windows edition?
 
-[Open the web app](https://1508894617wjy-alt.github.io/ppt-rebuild/) · [Download for Windows](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip) · [Review benchmarks and failure cases](BENCHMARK.md)
+**[Mainland China (ModelScope)](https://www.modelscope.cn/studios/wjy1508894617/ppt-rebuild?mode=full)** · [Original web app (GitHub Pages)](https://1508894617wjy-alt.github.io/ppt-rebuild/) · [Download for Windows](https://1508894617wjy-alt.github.io/ppt-rebuild/PPT-Rebuild-Windows.zip) · [Review benchmarks and failure cases](BENCHMARK.md)
 
 The converter runs locally without a separate OCR API key. If you use a hosted agent, check how it handles attachments before sharing sensitive images.
 
@@ -90,7 +96,7 @@ For portable use, rename the extracted file to `PPTRebuild.exe` and run it. The 
 
 ### Browser
 
-The initial OCR download is about 17 MB. The first cutout adds about 4 MB. To prepare for offline use, click **准备离线使用** and wait for confirmation. Install via **安装到电脑** or the browser menu. Allow about 24 MB for cached assets. Repeat setup after clearing site data or upgrading. Downloads and the separate worked example require internet access.
+The initial OCR download is about 17 MB. The first cutout adds about 4 MB. To prepare for offline use, open the [original GitHub Pages app](https://1508894617wjy-alt.github.io/ppt-rebuild/), click **准备离线使用** and wait for confirmation. Install via **安装到电脑** or the browser menu. Allow about 24 MB for cached assets. Repeat setup after clearing site data or upgrading. Downloads and the separate worked example require internet access.
 
 ## What works and what needs review
 
